@@ -11,7 +11,7 @@ What this file is:
 No AI here. Just plain Python reading JSON.
 
 Test it on its own:
-    python world.py ../example_scenario.json
+    python world.py <path to a scenario .json>
 """
 import datetime as dt
 import json
@@ -19,7 +19,10 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DEFAULT_DATA_DIR = os.path.join(HERE, "..", "..", "..", "instructions_and_data", "data")
+# This file lives in <repo>/your_solution/yourProjectCode/Stage_1/
+# The data lives in  <repo>/instructions_and_data/data/
+REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+DEFAULT_DATA_DIR = os.path.join(REPO, "instructions_and_data", "data")
 DOW = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]  # date.weekday() order
 
 
@@ -88,8 +91,61 @@ def hours_for(activity, day):
     return (o[0], o[1]) if o else (activity["open"], activity["close"])
 
 
+REQUIRED_TRAVELER_FIELDS = ["id", "name", "passport_expires", "max_steps",
+                            "dietary", "personal_budget_ils", "wishes"]
+
+
 def load_scenario(path):
-    return load_json(path)
+    """Load a scenario file and check it is usable. Stops with a clear message if not."""
+    if not os.path.isfile(path):
+        sys.exit(f"Scenario file not found: {path}")
+    try:
+        scn = load_json(path)
+    except json.JSONDecodeError as e:
+        sys.exit(f"Scenario file is not valid JSON: {path}\n  {e}")
+    problems = validate_scenario(scn)
+    if problems:
+        sys.exit("Scenario file has problems:\n  - " + "\n  - ".join(problems))
+    return scn
+
+
+def validate_scenario(scn):
+    """Returns a list of problems with the scenario (empty list = OK)."""
+    problems = []
+    for key in ["scenario_id", "trip", "group_budget_ils", "abroad_only",
+                "destinations_allowed", "travelers"]:
+        if key not in scn:
+            problems.append(f"missing field '{key}'")
+    if problems:
+        return problems
+    trip = scn["trip"]
+    try:
+        start = dt.date.fromisoformat(trip["start_date"])
+        end = dt.date.fromisoformat(trip["end_date"])
+        if end <= start:
+            problems.append("trip.end_date must be after trip.start_date")
+    except (KeyError, TypeError, ValueError):
+        problems.append("trip.start_date / trip.end_date missing or not YYYY-MM-DD")
+    if not isinstance(scn["group_budget_ils"], (int, float)) or scn["group_budget_ils"] <= 0:
+        problems.append("group_budget_ils must be a positive number")
+    for city in scn["destinations_allowed"]:
+        if city not in ("ETH", "ATH", "LON"):
+            problems.append(f"unknown destination '{city}'")
+    if not scn["travelers"]:
+        problems.append("no travelers")
+    ids = set()
+    for n, t in enumerate(scn["travelers"], 1):
+        for f in REQUIRED_TRAVELER_FIELDS:
+            if f not in t:
+                problems.append(f"traveler {n} is missing '{f}'")
+        if t.get("id") in ids:
+            problems.append(f"traveler id '{t.get('id')}' appears twice")
+        ids.add(t.get("id"))
+        try:
+            dt.date.fromisoformat(t.get("passport_expires", ""))
+        except (TypeError, ValueError):
+            problems.append(f"traveler '{t.get('id')}': passport_expires is not YYYY-MM-DD")
+    return problems
 
 
 def trip_dates(scenario):
@@ -99,10 +155,12 @@ def trip_dates(scenario):
     return [str(start + dt.timedelta(days=k)) for k in range((end - start).days + 1)]
 
 
+
 if __name__ == "__main__":
     # Self-test: load a scenario and print what the agent would "see".
-    scn_path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "example_scenario.json")
-    scn = load_scenario(scn_path)
+    if len(sys.argv) != 2:
+        sys.exit("Usage: python world.py <path to scenario .json>")
+    scn = load_scenario(sys.argv[1])  # validates the scenario, stops if broken
     world = World()
 
     print(f"Scenario {scn['scenario_id']}: {len(scn['travelers'])} travelers, "
