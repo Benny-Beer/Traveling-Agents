@@ -1,0 +1,16 @@
+[
+  {
+    "step": 1,
+    "agent": "planner",
+    "action": "propose",
+    "summary": "תוכנית feasible ליעד ETH",
+    "round": 1
+  },
+  {
+    "step": 2,
+    "agent": "validator",
+    "action": "approve",
+    "summary": "כל האילוצים הקשיחים מתקיימים, עלות 20030",
+    "round": 1
+  }
+]
