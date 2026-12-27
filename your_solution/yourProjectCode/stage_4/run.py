@@ -10,12 +10,13 @@ import sys
 
 from run_log import Trace
 from search import SCENARIOS, search
-from repair import check_and_repair
+from alternatives import find_alternatives
+from repair import check_and_repair, ending
 from travel_agent import HERE
 from base_agent import TOKENS
 from world import load_json, load_scenario
 
-SAVED = os.path.join(HERE, "saved")                   # the search, for --saved
+SAVED = os.path.join(HERE, "saved")                   # the search for --saved, and the texts of every round
 OUTPUTS = os.path.join(HERE, "..", "..", "outputs")   # what we submit. validate.py reads it
 
 
@@ -47,19 +48,23 @@ def main():
         trace.lines = found["trace"]
     else:
         found = search(scenario, trace)
+        if not found["plans"]:
+            found.update(find_alternatives(scenario, found, trace))
         found = {**found, "unproven": sorted(found["unproven"]), "trace": list(trace.lines)}
         save(SAVED, f"search_{sid}.json", found)
-    if not found["plans"]:
-        print_tokens()
-        sys.exit("No valid plan. The alternatives for Noa come in part 4.")
+    if not found["plans"] and len(found["alternatives"]) < 2:
+        sys.exit("Less than 2 alternatives, an agent made a mistake twice. Run again.")
 
     plan, problems = check_and_repair(scenario, found, trace)
     save(OUTPUTS, f"trip_plan_{sid}.json", plan)
     save(OUTPUTS, f"trace_{sid}.json", trace.lines)
+    save(SAVED, f"rounds_{sid}.json", trace.rounds)
     print(json.dumps(plan["tradeoffs"], ensure_ascii=False, indent=2))
-    print("\nNOT APPROVED. Noa decides:" if problems else "\nAPPROVED by the checker")
+    print("\nQUESTION:", plan.get("question_for_human", "none, the trip is possible"))
+    print(f"NOT APPROVED. {ending(plan, problems)}:" if problems else "APPROVED by the checker")
     for problem in problems:
-        print("  x", problem["what_is_wrong"], "|", problem["quote"][:80])
+        number = f"הסבר {problem['explanation']}: " if problem["explanation"] else ""
+        print(f"  x {number}{problem['what_is_wrong']}\n      המשפט: {problem['quote']}")
     print_tokens()
 
 

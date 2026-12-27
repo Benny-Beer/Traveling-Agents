@@ -9,6 +9,7 @@ line here. At the end the list is saved as trace_<scenario>.json.
 class Trace:
     def __init__(self):
         self.lines = []
+        self.rounds = []  # the explanations and the problems of every round. repair.py fills it
         self.round = 1  # the repair round, 1 to 3. repair.py moves it forward
 
     def add(self, agent, action, summary):

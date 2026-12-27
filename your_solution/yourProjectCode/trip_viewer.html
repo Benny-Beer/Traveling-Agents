@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>צופה הטיולים</title>
+<style>
+/* ---------- colors: light, and dark by the computer's setting ---------- */
+:root {
+  --bg: #eef2f3; --card: #ffffff; --ink: #18272d; --soft: #566970; --line: #d3dde0;
+  --accent: #0b6477; --accent-soft: #dcedf0;
+  --good: #1f7145; --good-soft: #def0e5; --bad: #ab3325; --bad-soft: #f8e3df; --warn: #835500; --warn-soft: #f8ecd0;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #11191c; --card: #1a2529; --ink: #e6eef0; --soft: #9fb1b7; --line: #30414a;
+    --accent: #76c4d5; --accent-soft: #1d3b43;
+    --good: #82d0a2; --good-soft: #1b3828; --bad: #f29c8f; --bad-soft: #432420; --warn: #e6bd68; --warn-soft: #3b2f16;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 "Segoe UI", Arial, sans-serif; }
+main { max-width: 1060px; margin: 0 auto; padding: 28px 16px 72px; }
+h1, h2, h3, p, ol, ul { margin: 0; }
+h1 { font-size: 28px; line-height: 1.25; }
+h2 { font-size: 21px; margin: 40px 0 12px; }
+h3 { font-size: 16px; }
+.soft { color: var(--soft); }
+.small { font-size: 14px; }
+.id { direction: ltr; unicode-bidi: isolate; font: 13px Consolas, monospace; color: var(--soft); white-space: nowrap; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; min-width: 0; }
+.grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr)); }
+.tag { display: inline-block; border-radius: 5px; padding: 1px 9px; font-size: 14px; font-weight: 600; background: var(--accent-soft); color: var(--accent); }
+.tag.good { background: var(--good-soft); color: var(--good); }
+.tag.bad { background: var(--bad-soft); color: var(--bad); }
+.tag.warn { background: var(--warn-soft); color: var(--warn); }
+
+/* ---------- loading files ---------- */
+#drop { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-top: 16px; padding: 16px 18px; border: 2px dashed var(--line); border-radius: 10px; }
+#drop.over { border-color: var(--accent); background: var(--accent-soft); }
+#files { position: absolute; opacity: 0; width: 1px; height: 1px; }
+label.button { background: var(--accent); color: var(--card); font-weight: 600; border-radius: 7px; padding: 8px 16px; cursor: pointer; }
+#files:focus-visible + label, button:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+#errors { color: var(--bad); }
+
+/* ---------- tabs ---------- */
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 12px; }
+.tabs button { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 7px; padding: 6px 14px; cursor: pointer; }
+.tabs button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--card); font-weight: 600; }
+
+/* ---------- summary ---------- */
+.facts { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); margin-top: 12px; }
+.facts b { display: block; font-size: 20px; line-height: 1.35; }
+.question { margin-top: 12px; border: 2px solid var(--accent); }
+.unsolved { margin-top: 12px; background: var(--bad-soft); border-color: var(--bad); }
+.plain { padding-inline-start: 20px; }
+
+/* ---------- plan ---------- */
+.meter { height: 10px; border-radius: 5px; background: var(--line); overflow: hidden; margin: 8px 0; }
+.meter div { height: 100%; background: var(--good); }
+.meter div.over { background: var(--bad); }
+.row { display: flex; justify-content: space-between; gap: 12px; }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.day { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 4px 18px; padding: 14px 0; border-top: 1px solid var(--line); }
+.day:first-child { border-top: 0; padding-top: 0; }
+.day:last-child { padding-bottom: 0; }
+.item { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px; padding: 3px 0; }
+.item .num { direction: ltr; text-align: right; color: var(--soft); }
+.travel { color: var(--accent); font-weight: 600; }
+
+/* ---------- explanations ---------- */
+.why dt { font-size: 14px; color: var(--soft); margin-top: 8px; }
+.why dd { margin: 0; overflow-wrap: anywhere; }
+details { margin-top: 10px; }
+summary { cursor: pointer; color: var(--accent); font-size: 14px; }
+
+/* ---------- trace ---------- */
+.round { margin: 24px 0 8px; font-size: 16px; color: var(--soft); }
+.steps { list-style: none; padding: 0; }
+.steps > li { display: grid; grid-template-columns: 34px 124px minmax(0, 1fr); gap: 4px 12px; background: var(--card); border: 1px solid var(--line); padding: 12px 14px; margin-bottom: 6px; border-radius: 8px; overflow-wrap: anywhere; }
+.steps .n { color: var(--soft); }
+@media (max-width: 640px) {
+  .day { grid-template-columns: 1fr; }
+  .steps > li { grid-template-columns: 28px minmax(0, 1fr); }
+  .steps > li > :last-child { grid-column: 2; }
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>צופה הטיולים</h1>
+  <p class="soft">מציג את התוכנית ואת הדרך שבה הצוות הגיע אליה.</p>
+  <div id="drop">
+    <input type="file" id="files" accept=".json" multiple>
+    <label class="button" for="files">בחירת קבצים</label>
+    <span>או גוררים לכאן <span class="id">trip_plan_s1.json</span> ו-<span class="id">trace_s1.json</span>. אפשר גם כמה תרחישים יחד.</span>
+  </div>
+  <div id="errors" role="alert"></div>
+  <div id="scenarios" class="tabs" hidden></div>
+  <div id="page"></div>
+</main>
+<script>
+// ---------- the names behind the ids, copied from instructions_and_data ----------
+const NAMES = {
+  transport: {
+    "T-ETH-F1": {"name": "טיסה פנימית תל אביב לאילת (בוקר)", "depart": "07:30", "arrive": "08:25"},
+    "T-ETH-F2": {"name": "טיסה פנימית תל אביב לאילת (ערב)", "depart": "17:30", "arrive": "18:25"},
+    "T-ETH-B1": {"name": "אוטובוס תל אביב לאילת", "depart": "08:00", "arrive": "13:00"},
+    "T-ETH-R1": {"name": "טיסה פנימית אילת לתל אביב (צהריים)", "depart": "12:30", "arrive": "13:25"},
+    "T-ETH-R2": {"name": "טיסה פנימית אילת לתל אביב (ערב)", "depart": "19:30", "arrive": "20:25"},
+    "T-ETH-B2": {"name": "אוטובוס אילת לתל אביב", "depart": "09:00", "arrive": "14:00"},
+    "T-ATH-F1": {"name": "טיסה לאתונה (בוקר)", "depart": "06:30", "arrive": "09:15"},
+    "T-ATH-F2": {"name": "טיסה לאתונה (אחה\"צ)", "depart": "14:00", "arrive": "16:45"},
+    "T-ATH-R1": {"name": "טיסה מאתונה (בוקר)", "depart": "10:30", "arrive": "13:15"},
+    "T-ATH-R2": {"name": "טיסה מאתונה (ערב)", "depart": "19:30", "arrive": "22:15"},
+    "T-LON-F1": {"name": "טיסה ללונדון (בוקר)", "depart": "07:00", "arrive": "10:30"},
+    "T-LON-F2": {"name": "טיסה ללונדון (אחה\"צ)", "depart": "13:30", "arrive": "17:00"},
+    "T-LON-R1": {"name": "טיסה מלונדון (בוקר)", "depart": "11:00", "arrive": "16:30"},
+    "T-LON-R2": {"name": "טיסה מלונדון (ערב)", "depart": "17:30", "arrive": "23:00"}
+  },
+  hotels: {
+    "H-ETH-1": {"name": "מלון \"ים סוף\" - ריזורט שקט על החוף", "notes": "חדרי קומת קרקע, רחוק מהטיילת"},
+    "H-ETH-2": {"name": "מלון \"הטיילת\" - במרכז הבילוי", "notes": "מול הברים, רועש בערבים"},
+    "H-ETH-3": {"name": "אכסניית \"הר\"", "notes": "מדרגות בלבד, בלי מעלית"},
+    "H-ATH-1": {"name": "מלון בוטיק בפלאקה", "notes": "בניין היסטורי, בלי מעלית"},
+    "H-ATH-2": {"name": "מלון \"מטרופוליס\" עם מעלית", "notes": "במרכז, כניסה במפלס הרחוב"},
+    "H-ATH-3": {"name": "הוסטל מונסטיראקי", "notes": "ליד הברים, רועש"},
+    "H-LON-1": {"name": "מלון קינגס קרוס", "notes": "ליד תחנת הרכבת, יש מעלית"},
+    "H-LON-2": {"name": "בית בוטיק בנוטינג היל", "notes": "בית עירוני שקט, מדרגות לחדרים"},
+    "H-LON-3": {"name": "לודג' תקציבי בצ'לסי", "notes": "בסיסי, ליד כביש ראשי"}
+  },
+  activities: {
+    "A-ETH-01": {"name": "שנורקלינג בשמורת חוף האלמוגים"},
+    "A-ETH-02": {"name": "טיול ג'יפים בהרי אילת"},
+    "A-ETH-03": {"name": "המצפה התת-ימי"},
+    "A-ETH-04": {"name": "שייט שקיעה בים סוף"},
+    "A-ETH-05": {"name": "מסעדת דגים \"הנמל\""},
+    "A-ETH-06": {"name": "מסעדה צמחונית \"הפרדס\""},
+    "A-ETH-07": {"name": "בר ומועדון \"אלמוג\""},
+    "A-ETH-08": {"name": "ספא ובריכת מים מינרליים"},
+    "A-ETH-09": {"name": "מסעדת בשרים \"האש\""},
+    "A-ETH-10": {"name": "ברים בטיילת - ערב קוקטיילים"},
+    "A-ATH-01": {"name": "האקרופוליס"},
+    "A-ATH-02": {"name": "מוזיאון האקרופוליס"},
+    "A-ATH-03": {"name": "סיור רגלי בפלאקה ובמונסטיראקי"},
+    "A-ATH-04": {"name": "הר ליקבטוס (רכבל)"},
+    "A-ATH-05": {"name": "מקדש פוסידון בסאוניון"},
+    "A-ATH-06": {"name": "טברנה \"פלאקה\""},
+    "A-ATH-07": {"name": "גריל \"סוולקי\""},
+    "A-ATH-08": {"name": "ברים בגזי"},
+    "A-ATH-09": {"name": "חמאם היסטורי וספא"},
+    "A-ATH-10": {"name": "ארוחת גג עם נוף לאקרופוליס"},
+    "A-LON-01": {"name": "המוזיאון הבריטי"},
+    "A-LON-02": {"name": "גני קיו"},
+    "A-LON-03": {"name": "מגדל לונדון"},
+    "A-LON-04": {"name": "הייד פארק וגני קנסינגטון"},
+    "A-LON-05": {"name": "מסעדה הודית צמחונית"},
+    "A-LON-06": {"name": "סטייקהאוס בפאב"},
+    "A-LON-07": {"name": "מופע בווסט אנד"},
+    "A-LON-08": {"name": "בר קוקטיילים בסוהו"},
+    "A-LON-09": {"name": "שייט בתמזה"},
+    "A-LON-10": {"name": "שוק קמדן"}
+  },
+  travelers: {
+    "noa": "נועה",
+    "dana": "דנה",
+    "itai": "איתי",
+    "ran": "רן",
+    "yael": "יעל"
+  },
+  scenarios: {
+    "s1": {"title": "תרחיש 1: יוצאים לדרך", "budget": 38000},
+    "s2": {"title": "תרחיש 2: סוף שבוע עמוס", "budget": 17500},
+    "s3": {"title": "תרחיש 3: האותיות הקטנות", "budget": 30000},
+    "s4": {"title": "תרחיש 4: דרישות ההנהלה", "budget": 17000}
+  }
+};
+
+const CITY = {ETH: "אילת", ATH: "אתונה", LON: "לונדון"};
+const AGENT = {main: "סוכן הנסיעות", transport: "תחבורה", hotels: "מלונות", activities: "פעילויות", checker: "בודק"};
+const ACTION = {propose: ["הציע", ""], veto: ["פסל", "bad"], revise: ["החזיר לתיקון", "warn"], approve: ["אישר", "good"], escalate: ["העביר לנועה", "warn"]};
+const COST = {transport: "תחבורה", lodging: "מלון", activities: "פעילויות", documents: "מסמכים", local_transport: "תחבורה מקומית"};
+const RELAX = {budget: "חורג מהתקציב", passport: "דרכון לא תקף מספיק", abroad_only: "לא בחו\"ל", everyone_travels: "לא כולם נוסעים"};
+const ROOM = {single: "חדר יחיד", double: "חדר זוגי"};
+
+// ---------- small helpers ----------
+// text goes in as text and never as html, so nothing inside a file can run
+function el(tag, cls, ...children) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  node.append(...children.filter(c => c !== null && c !== undefined));
+  return node;
+}
+const money = n => n.toLocaleString("en-US") + " ש\"ח";
+const person = id => NAMES.travelers[id] || id;
+const people = ids => ids.map(person).join(", ");
+const idTag = id => el("span", "id", id);
+const day = date => new Date(date + "T12:00").toLocaleDateString("he-IL", {weekday: "long", day: "numeric", month: "numeric"});
+
+// "ETH-2+H-ETH-1" -> "אילת, תחבורה 2, מלון ים סוף"
+function nameOf(id) {
+  const known = NAMES.transport[id] || NAMES.hotels[id] || NAMES.activities[id];
+  if (known) return known.name;
+  if (NAMES.travelers[id] || CITY[id]) return NAMES.travelers[id] || CITY[id];
+  if (id === "scenario") return "נתוני התרחיש";
+  if (id === "plan") return "סיכום התוכנית";
+  const combo = /^([A-Z]{3})-(\d+)(?:\+(H-.+))?$/.exec(id);
+  if (!combo || !CITY[combo[1]]) return null;
+  return `${CITY[combo[1]]}, תחבורה ${combo[2]}` + (combo[3] ? `, ${nameOf(combo[3]) || combo[3]}` : "");
+}
+
+// the text, and under it a list of what the ids in it mean
+function textWithIds(text) {
+  text = text.replace(/(\d+) ILS/g, (all, sum) => money(Number(sum)));
+  const box = el("div", "");
+  const pattern = /(?:[THA]|DOC)-[A-Z]{2,3}-[A-Z0-9]+|[A-Z]{3}-\d+(?:\+H-[A-Z]{3}-\d+)?/g;
+  let last = 0;
+  const line = el("div", "");
+  for (const found of text.matchAll(pattern)) {
+    line.append(text.slice(last, found.index), idTag(found[0]));
+    last = found.index + found[0].length;
+  }
+  line.append(text.slice(last));
+  box.append(line);
+  const ids = [...new Set(text.match(pattern) || [])].filter(nameOf);
+  if (ids.length) box.append(meaning(`מה הקודים אומרים (${ids.length})`, ids));
+  return box;
+}
+
+function meaning(title, ids) {
+  const list = el("ul", "plain small");
+  for (const id of ids) list.append(el("li", "", idTag(id), nameOf(id) ? " " + nameOf(id) : ""));
+  return el("details", "", el("summary", "", title), list);
+}
+
+// ---------- loading ----------
+const loaded = {};   // "s1" -> {plan, trace}
+let shown = null;    // the scenario on the screen
+
+async function load(files) {
+  const errors = [];
+  for (const file of files) {
+    try {
+      const data = JSON.parse(await file.text());
+      const inName = (/_(s\d+)/.exec(file.name) || [])[1];
+      const isTrace = Array.isArray(data) && data.every(line => line && line.agent && line.action);
+      const isPlan = !Array.isArray(data) && data && data.status;
+      if (!isTrace && !isPlan) throw new Error("זה לא קובץ plan ולא קובץ trace");
+      // a trace doesn't say which scenario it is, only its file name does
+      const id = (isPlan && data.scenario_id) || inName || shown || "?";
+      loaded[id] = {...loaded[id], [isTrace ? "trace" : "plan"]: data};
+      shown = id;
+    } catch (error) {
+      errors.push(`${file.name}: ${error instanceof SyntaxError ? "הקובץ לא JSON תקין" : error.message}`);
+    }
+  }
+  document.getElementById("errors").textContent = errors.join(" | ");
+  if (shown) show();
+}
+
+const drop = document.getElementById("drop"), input = document.getElementById("files");
+input.onchange = async () => { await load([...input.files]); input.value = ""; };
+document.ondragover = event => { event.preventDefault(); drop.classList.add("over"); };
+document.ondragleave = event => { if (!event.relatedTarget) drop.classList.remove("over"); };
+document.ondrop = event => { event.preventDefault(); drop.classList.remove("over"); load([...event.dataTransfer.files]); };
+
+function tabs(box, options, current, choose) {
+  box.replaceChildren(...options.map(([id, label]) => {
+    const button = el("button", "", label);
+    button.type = "button";
+    button.setAttribute("aria-pressed", id === current);
+    button.onclick = () => choose(id);
+    return button;
+  }));
+}
+
+// ---------- the page ----------
+function show() {
+  const {plan, trace} = loaded[shown];
+  const ids = Object.keys(loaded).sort(), bar = document.getElementById("scenarios");
+  bar.hidden = ids.length < 2;
+  tabs(bar, ids.map(id => [id, id]), shown, id => { shown = id; show(); });
+  const page = document.getElementById("page");
+  page.replaceChildren(summary(plan, trace));
+  if (plan) page.append(...plans(plan));
+  if (trace) page.append(steps(trace));
+}
+
+function summary(plan, trace) {
+  const box = el("section", ""), facts = el("div", "facts card");
+  box.append(el("h2", "", (NAMES.scenarios[shown] || {}).title || `תרחיש ${shown}`));
+  const fact = (label, value, more, kind) => facts.append(
+    el("div", "", el("span", "small soft", label), el("b", "", value), more ? el("span", kind ? `tag ${kind}` : "small", more) : null));
+
+  if (plan) {
+    const possible = plan.status === "feasible";
+    fact("האם הטיול אפשרי?", possible ? "כן" : "לא לפי כל החוקים",
+         possible ? null : `${plan.alternatives.length} חלופות לבחירה`, "warn");
+    if (possible) fact("יעד", CITY[plan.destination] || plan.destination);
+    if (possible && plan.budget) fact("עלות", money(plan.budget.total));
+  } else fact("תוכנית", "לא נטענה", "חסר קובץ trip_plan");
+
+  const checks = (trace || []).filter(line => line.agent === "checker"), last = checks[checks.length - 1];
+  if (!trace) fact("בדיקה", "לא ידוע", "חסר קובץ trace");
+  else if (!last) fact("בדיקה", "לא הייתה");
+  else fact("בדיקה", last.action === "approve" ? "הבודק אישר" : "הבודק לא אישר", `סבב ${last.round}`, last.action === "approve" ? "good" : "bad");
+  box.append(facts);
+
+  if (plan && plan.question_for_human)
+    box.append(el("div", "card question", el("h3", "", "השאלה לנועה"), textWithIds(plan.question_for_human)));
+  if (last && last.action === "veto")
+    box.append(el("div", "card unsolved", el("h3", "", "מה נשאר לא פתור"), problems(last.summary)));
+  if (plan && (plan.violated_constraints || []).length) {
+    const list = el("ul", "plain");
+    list.append(...plan.violated_constraints.map(text => el("li", "", text)));
+    box.append(el("div", "card", el("h3", "", "למה אי אפשר לעמוד בכל החוקים"), list));
+    box.lastChild.style.marginTop = "12px";
+  }
+  return box;
+}
+
+// "2 טעויות חובה: א | ב" -> a list
+function problems(text) {
+  const start = /^\d+ טעויות חובה: /.exec(text);
+  const parts = text.slice(start ? start[0].length : 0).split(" | ");
+  if (parts.length === 1) return textWithIds(parts[0]);
+  const list = el("ol", "plain");
+  list.append(...parts.map(part => el("li", "", textWithIds(part))));
+  return list;
+}
+
+// the chosen plan, or a tab for every alternative
+function plans(plan) {
+  const why = plan.tradeoffs || [];
+  if (plan.status === "feasible")
+    return [el("h2", "", "התוכנית"), onePlan(plan), ...explanations("ההסברים לנועה", why)];
+
+  const bar = el("div", "tabs"), body = el("div", ""), options = plan.alternatives;
+  const mine = option => why.filter(w => (w.sources || []).includes(option.combo_id));
+  const choose = index => {
+    tabs(bar, options.map((o, i) => [i, CITY[o.destination] || o.destination]), index, choose);
+    body.replaceChildren(onePlan(options[index]), ...explanations("ההסבר לחלופה", mine(options[index])));
+  };
+  choose(0);
+  const others = why.filter(w => !options.some(option => mine(option).includes(w)));
+  return [el("h2", "", "החלופות"), bar, body, ...explanations("הסברים נוספים", others)];
+}
+
+function onePlan(plan) {
+  const box = el("div", "grid"), cost = plan.budget;
+  const limit = (NAMES.scenarios[shown] || {}).budget;
+
+  const stay = el("div", "card", el("h3", "", "מלון"));
+  for (const hotel of plan.lodging) {
+    const nights = Math.round((new Date(hotel.check_out) - new Date(hotel.check_in)) / 864e5);
+    stay.append(el("p", "", nameOf(hotel.hotel_id) || hotel.hotel_id, " ", idTag(hotel.hotel_id)),
+                el("p", "small soft", [`${nights} לילות`, (NAMES.hotels[hotel.hotel_id] || {}).notes].filter(Boolean).join(". ")));
+    const rooms = el("ul", "plain");
+    rooms.append(...hotel.rooms.map(room => el("li", "", `${ROOM[room.room_type] || room.room_type}: ${people(room.traveler_ids)}`)));
+    stay.append(rooms);
+  }
+  for (const doc of plan.documents || [])
+    stay.append(el("p", "small", "מסמך נדרש: ", idTag(doc.doc_id), ` עבור ${people(doc.traveler_ids)}`));
+
+  const price = el("div", "card", el("h3", "", "עלות"));
+  if (cost) {
+    price.append(el("p", "", el("b", "", money(cost.total)), limit ? ` מתוך תקציב של ${money(limit)}` : ""));
+    if (limit) {
+      const fill = el("div", cost.total > limit ? "over" : "");
+      fill.style.width = Math.min(100, cost.total / limit * 100) + "%";
+      price.append(el("div", "meter", fill),
+                   el("p", "small", cost.total > limit ? `חריגה של ${money(cost.total - limit)}` : `נשארו ${money(limit - cost.total)}`));
+    }
+    for (const [kind, sum] of Object.entries(cost.by_category || {}))
+      if (sum) price.append(el("div", "row", el("span", "", COST[kind] || kind), el("span", "num", money(sum))));
+  }
+  const relaxes = (plan.relaxes || []).map(rule => el("span", "tag warn", `מוותרים על חוק: ${RELAX[rule] || rule}`));
+  if (relaxes.length) box.append(Object.assign(el("div", "", ...relaxes), {style: "grid-column: 1 / -1"}));
+  box.append(stay, price, days(plan));
+  return box;
+}
+
+function days(plan) {
+  const box = el("div", "card"), travelers = [...new Set(plan.transport.flatMap(t => t.traveler_ids))];
+  box.style.gridColumn = "1 / -1";
+  for (const {date, items} of plan.days) {
+    const list = el("div", "");
+    const rows = [
+      ...plan.transport.filter(t => t.date === date).map(t => {
+        const ticket = NAMES.transport[t.transport_id] || {};
+        return {id: t.transport_id, start: ticket.depart || "", end: ticket.arrive || "", who: t.traveler_ids, cls: "travel"};
+      }),
+      ...items.map(i => ({id: i.activity_id, start: i.start, end: i.end, who: i.traveler_ids, cls: ""})),
+    ].sort((a, b) => a.start.localeCompare(b.start));
+    for (const row of rows) {
+      const everyone = travelers.every(t => row.who.includes(t));
+      list.append(el("div", "item", el("span", "num", row.start ? `${row.start}-${row.end}` : ""),
+        el("div", "", el("span", row.cls, nameOf(row.id) || row.id), " ", idTag(row.id),
+           everyone ? null : el("div", "small", `רק ${people(row.who)}`))));
+    }
+    if (!items.length) list.append(el("div", "soft", "אין פעילויות ביום הזה"));
+    box.append(el("div", "day", el("h3", "", day(date)), list));
+  }
+  return box;
+}
+
+function explanations(title, why) {
+  if (!why.length) return [];
+  const box = el("div", "grid");
+  for (const w of why) {
+    const texts = el("dl", "why");
+    for (const [label, field] of [["הנושא", "issue"], ["ההחלטה", "decision"], ["הסיבה", "reason"]])
+      if (w[field]) texts.append(el("dt", "", label), el("dd", "", w[field]));
+    texts.style.margin = "0";
+    box.append(el("article", "card", el("h3", "", person(w.traveler_id)), texts,
+                  (w.sources || []).length ? meaning(`מקורות (${w.sources.length})`, w.sources) : null));
+  }
+  return [el("h2", "", title), box];
+}
+
+function steps(trace) {
+  const box = el("section", "", el("h2", "", "מה הצוות עשה, צעד אחר צעד"));
+  let list, round = null;
+  for (const line of trace) {
+    if (line.round !== round) {
+      round = line.round;
+      list = el("ol", "steps");
+      box.append(el("h3", "round", round === 1 ? "חיפוש וסבב בדיקה 1" : `סבב בדיקה ${round}`), list);
+    }
+    const [label, kind] = ACTION[line.action] || [line.action, ""];
+    const text = line.action === "revise" ? line.summary.replace(/\b(main|transport|hotels|activities)\b/g, id => AGENT[id]) : line.summary;
+    list.append(el("li", "", el("span", "n", String(line.step)),
+      el("div", "", el("b", "", AGENT[line.agent] || line.agent), el("br"), el("span", `tag ${kind}`, label)),
+      line.action === "veto" ? problems(text) : textWithIds(text)));
+  }
+  return box;
+}
+</script>
+</body>
+</html>

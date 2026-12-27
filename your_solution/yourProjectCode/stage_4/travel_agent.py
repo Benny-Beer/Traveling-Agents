@@ -12,7 +12,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "Stage_3"))
 from base_agent import BaseAgent  # noqa: E402
-from facts import LOOK_UP_TOOL, Facts  # noqa: E402
+from facts import LOOK_UP_TOOL, Facts, explanations  # noqa: E402
 from output_format import TEXT, TEXTS, obj  # noqa: E402
 from trip_plan import build_plan  # noqa: E402
 from checker import price_plan  # noqa: E402  (stage 1)
@@ -26,7 +26,47 @@ def hours_together(scenario, world, days):
                if len(item["traveler_ids"]) == len(scenario["travelers"])) / 60
 
 
-class TravelAgent(BaseAgent):
+EXPLANATION = {"issue": TEXT, "decision": TEXT, "reason": TEXT, "sources": TEXTS}
+
+
+class ExplainAgent(BaseAgent):
+    """Shared by the travel agent and the advice agent: look_up, and writing only the wrong explanations again."""
+    fixing = None  # during a repair: the numbers of the wrong explanations
+
+    def tool_definitions(self):
+        return [LOOK_UP_TOOL]
+
+    def run_tool(self, name, args):
+        if name == "look_up":
+            return self.facts.look_up(args["id"])
+        raise ValueError(f"unknown tool {name}")
+
+    def output_schema(self):
+        """In a repair: only the wrong explanations. The last text of an impossible trip is the question."""
+        if not self.fixing:
+            return self.full_schema()
+        return obj({str(n): obj(EXPLANATION) if n <= self.fixing["explanations"] else TEXT
+                    for n in self.fixing["numbers"]})
+
+    def rewrite(self, plan, problems):
+        """Claude writes the wrong explanations again. The code keeps all the others, so they can't change."""
+        texts = explanations(plan)
+        self.fixing = {"numbers": sorted({p["explanation"] for p in problems if p["type"] == "must_fix"}),
+                       "explanations": len(plan["tradeoffs"])}
+        wrong = {n: {**texts[n], "problems": [p for p in problems if p["explanation"] == n]}
+                 for n in self.fixing["numbers"]}
+        answer = BaseAgent.run(self, {**self.task(), "fix_explanations": wrong})
+        self.fixing = None
+        plan = {**plan, "tradeoffs": list(plan["tradeoffs"])}
+        for number, text in answer.items():
+            if isinstance(text, str):
+                plan["question_for_human"] = text
+            else:
+                plan["tradeoffs"][int(number) - 1] = {**plan["tradeoffs"][int(number) - 1], **text}
+        return plan
+
+
+class TravelAgent(ExplainAgent):
     name = "main"
 
     def __init__(self, scenario, found, world=None, **options):
@@ -68,10 +108,13 @@ class TravelAgent(BaseAgent):
         self.parts[self.chosen]["activities"] = option
         self.choose_plan(self.chosen)
 
+    def summary(self, plan):
+        return f"{self.chosen}, {plan['budget']['total']} ILS, {len(plan['tradeoffs'])} הסברים"
+
     # ---- what Claude gets ----
     def tool_definitions(self):
         if self.chosen:  # the plan can't change any more, only the explanations
-            return [LOOK_UP_TOOL]
+            return super().tool_definitions()
         return [
             {"name": "choose_plan",
              "description": "Choose the plan for Noa. After this, look_up shows what each traveler does in it.",
@@ -82,19 +125,19 @@ class TravelAgent(BaseAgent):
     def run_tool(self, name, args):
         if name == "choose_plan":
             return self.choose_plan(args["combo_id"])
-        if name == "look_up":
-            return self.facts.look_up(args["id"])
-        raise ValueError(f"unknown tool {name}")
+        return super().run_tool(name, args)
 
-    def output_schema(self):
+    def task(self):
+        return {"scenario": self.scenario, "plans": self.parts, "chosen": self.chosen}
+
+    def full_schema(self):
         traveler = {"type": "string", "enum": [t["id"] for t in self.scenario["travelers"]]}
         return obj({"tradeoffs": {"type": "array", "items": obj({
-            "traveler_id": traveler, "issue": TEXT, "decision": TEXT, "reason": TEXT, "sources": TEXTS})}})
+            "traveler_id": traveler, **EXPLANATION})}})
 
-    def run(self, task=None):
+    def run(self):
         """The full trip_plan, with the explanations."""
-        answer = super().run({"scenario": self.scenario, "plans": self.parts, "chosen": self.chosen,
-                              **(task or {})})
+        answer = super().run(self.task())
         if not self.facts.plan:
             raise RuntimeError("main: wrote explanations without choosing a plan")
         return {**self.facts.plan, "tradeoffs": answer["tradeoffs"]}

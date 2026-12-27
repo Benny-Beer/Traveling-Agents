@@ -4,7 +4,9 @@ checker_agent.py  -  the checker. The only agent that may reject a plan.
 Checks a full plan and its explanations, from the cheap check to the expensive one:
     1. code     validate.py. If it finds errors, stop here.
     2. code     every explanation has real sources, and its numbers appear in them
-    3. Claude   reads every explanation and checks that it is true
+    3. Claude   reads the explanations and checks that they are true
+After a repair, Claude reads only the explanations that were written again. The
+code still checks everything.
 It only reports problems. The main agent decides who fixes them.
 
 The prompt is in prompts/checker.md.
@@ -15,7 +17,7 @@ import re
 import sys
 
 from base_agent import BaseAgent, HERE
-from facts import LOOK_UP_TOOL, Facts
+from facts import LOOK_UP_TOOL, Facts, explanations
 from output_format import TEXT, obj
 
 sys.path.insert(0, os.path.join(HERE, "..", "Stage_1"))
@@ -23,7 +25,6 @@ from checker import check_plan  # noqa: E402  (stage 1: runs validate.py)
 from world import World  # noqa: E402
 
 TYPES = ["must_fix", "quality"]
-AGENTS = ["main", "transport", "hotels", "activities"]
 # the first word of a validate.py error -> who fixes it. Everyone else: the main agent
 FIXED_BY = {"lodging": "hotels", "activity": "activities", "grounding": "activities", "dietary": "activities",
             "timing": "activities", "overlap": "activities", "days": "activities"}
@@ -44,21 +45,24 @@ def garbled_words(text):
     return [word for word in text.split() if re.search(r"[א-ת][a-z]|[a-z][א-ת]", word)]
 
 
-def problem(quote, wrong, source, fix_by="main", fact=""):
-    """A problem that the code found. It is always a must_fix."""
-    return {"quote": quote, "what_is_wrong": wrong, "correct_fact": fact, "source": source,
+def problem(quote, wrong, source, fix_by="main", number=None):
+    """A problem that the code found. It is always a must_fix. number: of the explanation."""
+    return {"explanation": number, "quote": quote, "what_is_wrong": wrong, "correct_fact": "", "source": source,
             "type": "must_fix", "fix_by": fix_by, "found_by": "code"}
 
 
 class CheckerAgent(BaseAgent):
     name = "checker"
 
-    def __init__(self, scenario, plan, answers, world=None, **options):
-        """answers: what the other agents returned, {"transport": {...}, "hotels": {...}, "activities": {...}}"""
+    def __init__(self, scenario, plan, answers, world=None, only=None, **options):
+        """answers: what the other agents returned, {"transport": {...}, "hotels": {...}, "activities": {...}}
+        only: the numbers of the explanations that Claude has to read. None = all of them"""
         super().__init__(**options)
         self.scenario = scenario
         self.plan = plan
         self.facts = Facts(scenario, answers, world or World(), plan)
+        self.explanations = explanations(plan)
+        self.to_read = {n: text for n, text in self.explanations.items() if only is None or n in only}
 
     # ---- steps 1 and 2: code ----
     def validator_problems(self):
@@ -71,24 +75,42 @@ class CheckerAgent(BaseAgent):
             problems.append(problem(error, error, "validate.py", fix_by))
         return problems
 
+    def facts_of(self, source):
+        """The facts of one source as text, or None if there is no such source."""
+        try:
+            return json.dumps(self.facts.look_up(source), ensure_ascii=False)
+        except ValueError:
+            return None
+
+    def add_missing_source(self, explanation, number):
+        """A true number whose source is not in the list: add the source. False if the number is in no source."""
+        known = ["plan"] + [t["id"] for t in self.scenario["travelers"]]
+        known += [source for other in self.explanations.values() for source in other["sources"]]
+        for source in dict.fromkeys(known):
+            if number in big_numbers(self.facts_of(source) or ""):
+                if source not in explanation["sources"]:
+                    explanation["sources"].append(source)
+                return True
+        return False
+
     def source_problems(self):
-        """Explanations with garbled words or without a real source, and numbers that are not in the sources."""
+        """Explanations with garbled words or without a real source, and numbers that are not in the data."""
         problems = []
-        for explanation in self.plan.get("tradeoffs", []):
-            text, facts = explanation_text(explanation), ""
+        for n, explanation in self.explanations.items():
+            text = explanation_text(explanation)
             for word in garbled_words(text):
-                problems.append(problem(text, f"מילה משובשת: {word}", "text"))
-            if not explanation.get("sources"):
-                problems.append(problem(text, "אין מקור להסבר", "sources"))
+                problems.append(problem(text, f"מילה משובשת: {word}", "text", number=n))
+            if not explanation["sources"]:
+                problems.append(problem(text, "אין מקור להסבר", "sources", number=n))
                 continue
-            for source in explanation["sources"]:
-                try:
-                    facts += json.dumps(self.facts.look_up(source), ensure_ascii=False) + "\n"
-                except ValueError:
-                    problems.append(problem(text, f"המקור {source} לא קיים", source))
-            for number in sorted(big_numbers(text) - big_numbers(facts)):
-                problems.append(problem(text, f"המספר {number:,} לא מופיע במקורות של ההסבר",
-                                        ", ".join(explanation["sources"])))
+            facts = {source: self.facts_of(source) for source in explanation["sources"]}
+            for source in [source for source, fact in facts.items() if fact is None]:
+                problems.append(problem(text, f"המקור {source} לא קיים", source, number=n))
+            found = big_numbers("\n".join(fact for fact in facts.values() if fact))
+            for number in sorted(big_numbers(text) - found):
+                if not self.add_missing_source(explanation, number):
+                    problems.append(problem(text, f"המספר {number:,} לא מופיע בנתונים",
+                                            ", ".join(explanation["sources"]), number=n))
         return problems
 
     # ---- step 3: Claude ----
@@ -102,17 +124,21 @@ class CheckerAgent(BaseAgent):
 
     def output_schema(self):
         # a required field for every explanation, so Claude can't skip one
-        numbers = [str(n) for n in range(1, len(self.plan["tradeoffs"]) + 1)]
+        numbers = [str(n) for n in self.to_read]
         return obj({"checked": obj({number: TEXT for number in numbers}), "problems": {"type": "array", "items": obj({
+            "explanation": {"type": "string", "enum": numbers},
             "quote": TEXT, "what_is_wrong": TEXT, "correct_fact": TEXT, "source": TEXT,
-            "type": {"type": "string", "enum": TYPES},
-            "fix_by": {"type": "string", "enum": AGENTS}})}})
+            "type": {"type": "string", "enum": TYPES}})}})
 
     # ---- all three together ----
     def run(self, task):
         problems = self.validator_problems()
         if not problems:
-            found = super().run(task)["problems"]
-            problems = self.source_problems() + [{**p, "found_by": "claude"} for p in found]
+            problems = self.source_problems()
+            plan = {key: value for key, value in self.plan.items() if key not in ("tradeoffs", "question_for_human")}
+            found = super().run({**task, "plan": plan, "explanations": self.to_read})["problems"]
+            # validate.py already said that the plan is fine, so Claude's problems are always in the text
+            problems += [{**p, "explanation": int(p["explanation"]), "fix_by": "main", "found_by": "claude"}
+                         for p in found]
         # the code decides, so a plan with a mistake can never be approved
         return {"approved": all(p["type"] != "must_fix" for p in problems), "problems": problems}
