@@ -1,6 +1,6 @@
-כאן שמים את כל תיקיית הפרויקט שכתבתם: הקוד, הסוכנים וההגדרות. בלי `.env` אמיתי, `node_modules` ו-`venv`.
-חובה: קובץ `README.md` בתיקייה הזאת עם פסקה "איך מריצים" (3 עד 5 שורות), וקובץ `.env.example` עם שמות המפתחות הנדרשים בלי הערכים, למשל:
+# How to run
 
-```
-OPENAI_API_KEY=
-```
+1. `pip install anthropic python-dotenv`
+2. Copy `.env.example` to a new file called `.env`, and put your API key in it.
+3. `cd stage_4`
+4. `python run.py s1` (or `s2`, `s3`, `s4`). The plan and the log are saved in `your_solution/outputs`.

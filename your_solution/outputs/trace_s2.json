@@ -38,35 +38,14 @@
     "step": 6,
     "agent": "main",
     "action": "propose",
-    "summary": "ETH-2+H-ETH-2, 15660 ILS, 7 הסברים",
+    "summary": "ETH-8+H-ETH-1, 15950 ILS, 8 הסברים",
     "round": 1
   },
   {
     "step": 7,
     "agent": "checker",
-    "action": "veto",
-    "summary": "1 טעויות חובה: הסכום 15,660 ש\"ח הוא העלות הכוללת של כל התוכנית, כולל טיסה ומלון, ולא עלות הפעילויות בלבד. עלות הפעילויות בתוכנית היא 5,260 ש\"ח.",
-    "round": 1
-  },
-  {
-    "step": 8,
-    "agent": "main",
-    "action": "revise",
-    "summary": "לתיקון אצל: main, הסברים: 1",
-    "round": 1
-  },
-  {
-    "step": 9,
-    "agent": "main",
-    "action": "propose",
-    "summary": "נכתבו מחדש הסברים: 1. השאר לא השתנו",
-    "round": 1
-  },
-  {
-    "step": 10,
-    "agent": "checker",
     "action": "approve",
-    "summary": "אין טעויות חובה, 0 הערות איכות",
-    "round": 2
+    "summary": "אין טעויות חובה, 1 הערות איכות",
+    "round": 1
   }
 ]

@@ -40,6 +40,13 @@ def clear_price(agent, option):
     return {"whole_plan_cost" if key == "cost_so_far" else key: value for key, value in option.items()}
 
 
+def missed_quiet(scenario, world, hotel_id):
+    """The travelers who asked for quiet and got a noisy hotel: ["noa: שקט"]. The activities agent
+    can't change the hotel, so its missed_wishes are only about activities."""
+    quiet = {hotel["id"]: hotel["quiet"] for hotel in world.hotels}[hotel_id]
+    return [f"{t['id']}: שקט" for t in scenario["travelers"] if "שקט" in t["wishes"] and not quiet]
+
+
 def explanations(plan):
     """Every text that Noa reads, with its number: {1: {...}, 2: {...}}. The question is the last one."""
     texts = list(plan.get("tradeoffs", []))
@@ -56,6 +63,13 @@ class Facts:
         self.answers = answers
         self.world = world
         self.plan = plan  # None until a plan is chosen
+        for option in answers["activities"]["valid"] + answers["activities"]["over_limit"]:
+            self.add_missed_quiet(option)
+
+    def add_missed_quiet(self, option):
+        """Add the quiet wish to the missed wishes of a full option, e.g. LON-2+H-LON-3. Only once."""
+        missed = missed_quiet(self.scenario, self.world, option["combo_id"].split("+")[1])
+        option["missed_wishes"] = [w for w in option["missed_wishes"] if w not in missed] + missed
 
     def look_up(self, name):
         """Everything we know about one id."""
@@ -111,9 +125,12 @@ class Facts:
         does = [{"date": day["date"], "start": item["start"], "end": item["end"], "activity_id": item["activity_id"],
                  "name": activities[item["activity_id"]]["name"],
                  "category": activities[item["activity_id"]]["category"],
+                 **({"vegetarian_ok": activities[item["activity_id"]]["vegetarian_ok"]}
+                    if activities[item["activity_id"]]["category"] == "food" else {}),
                  "with": [other for other in item["traveler_ids"] if other != who]}
                 for day in plan["days"] for item in day["items"] if who in item["traveler_ids"]]
         days = {day["date"]: day["items"] for day in plan["days"]}
-        missed = [text for text in missed_wishes(self.scenario, self.world, days) if text.startswith(f"{who}: ")]
+        missed = (missed_wishes(self.scenario, self.world, days)
+                  + missed_quiet(self.scenario, self.world, plan["lodging"][0]["hotel_id"]))
         return {"whole_trip_cost": price_plan(self.scenario, plan)["per_traveler"][who], "activities": does,
-                "missed_wishes": missed}
+                "missed_wishes": [text for text in missed if text.startswith(f"{who}: ")]}

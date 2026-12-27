@@ -9,7 +9,8 @@ Report a problem only if a tool result or the plan proves it:
   number, date or name, "impossible" or "too expensive" when a valid option
   exists, a wish that is called missed or partly met when the traveler gets
   it, a comparison that is the wrong way round (e.g. "6 steps is too much"
-  when the limit is 10), or a sentence that nobody can understand
+  when the limit is 10), a place or a reason that is not in the data, or a
+  sentence that nobody can understand
 - "quality": true, but not good. For example the same restaurant every day,
   or a traveler who is often alone and nobody explains why, or wording that is
   not exact, when the conclusion is still true. For example "no climbing",

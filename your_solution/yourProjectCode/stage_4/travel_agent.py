@@ -12,7 +12,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "Stage_3"))
 from base_agent import BaseAgent  # noqa: E402
-from facts import LOOK_UP_TOOL, Facts, explanations  # noqa: E402
+from facts import LOOK_UP_TOOL, Facts, clear_price, explanations  # noqa: E402
 from output_format import TEXT, TEXTS, obj  # noqa: E402
 from trip_plan import build_plan  # noqa: E402
 from checker import price_plan  # noqa: E402  (stage 1)
@@ -77,6 +77,7 @@ class TravelAgent(ExplainAgent):
         self.facts = Facts(scenario, found["answers"], world or World())
         for option in found["plans"] + found["answers"]["activities"]["valid"]:
             option["hours_together"] = hours_together(scenario, self.facts.world, option["days"])
+            self.facts.add_missed_quiet(option)
         transport = {o["combo_id"]: o for o in found["answers"]["transport"]["valid"]}
         hotels = {o["combo_id"]: o for o in found["answers"]["hotels"]["valid"]}
         # combo id -> its three parts
@@ -103,6 +104,7 @@ class TravelAgent(ExplainAgent):
     def replace_activities(self, option):
         """New days for the chosen plan. Everything else stays."""
         option["hours_together"] = hours_together(self.scenario, self.facts.world, option["days"])
+        self.facts.add_missed_quiet(option)
         valid = self.facts.answers["activities"]["valid"]
         valid[:] = [option if old["combo_id"] == self.chosen else old for old in valid]
         self.parts[self.chosen]["activities"] = option
@@ -128,7 +130,9 @@ class TravelAgent(ExplainAgent):
         return super().run_tool(name, args)
 
     def task(self):
-        return {"scenario": self.scenario, "plans": self.parts, "chosen": self.chosen}
+        plans = {combo_id: {agent: clear_price(agent, option) for agent, option in parts.items()}
+                 for combo_id, parts in self.parts.items()}
+        return {"scenario": self.scenario, "plans": plans, "chosen": self.chosen}
 
     def full_schema(self):
         traveler = {"type": "string", "enum": [t["id"] for t in self.scenario["travelers"]]}

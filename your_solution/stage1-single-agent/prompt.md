@@ -1,9 +1,8 @@
 # שלב 1: הסוכן היחיד
 
-> תבנית. מחליפים את הטקסט בסוגריים ומוחקים את ההערות.
 
 ## באיזה כלי ומודל בניתם
-Claude
+Python, Anthropic API,  claude-haiku-5-5
 
 ## הפרומפט המלא של הסוכן
 # ---------------------------------------------------------------------------
@@ -79,4 +78,4 @@ Tricky: Every allowed plan costs more than the budget, or a passport is too shor
 5. Call submit_plan. A validator checks it. If it returns errors, fix exactly those errors and submit again. You have """ + str(MAX_ROUNDS) + """ submissions in total, so check carefully before submitting."""
 
 ## על אילו תרחישים הרצתם
-("סוף שבוע עמוס" (s2) ו"האותיות הקטנות" (s3).)
+"סוף שבוע עמוס" (s2) ו"האותיות הקטנות" (s3).
