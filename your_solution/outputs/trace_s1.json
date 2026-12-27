@@ -1,0 +1,100 @@
+[
+  {
+    "step": 1,
+    "agent": "transport",
+    "action": "propose",
+    "summary": "תקין: ETH-1, ETH-2, ETH-3, ETH-4, ETH-5, ETH-6, ETH-7, ETH-8, ETH-9, LON-1, LON-2, LON-3, LON-4 | חורג: ATH-1, ATH-2, ATH-3, ATH-4",
+    "round": 1
+  },
+  {
+    "step": 2,
+    "agent": "main",
+    "action": "propose",
+    "summary": "לסוכן המלונות: ETH-2, LON-2, ETH-8",
+    "round": 1
+  },
+  {
+    "step": 3,
+    "agent": "main",
+    "action": "revise",
+    "summary": "hotels: 2 טעויות מול הנתונים, למשל ETH-8+H-ETH-1: missing from the answer",
+    "round": 1
+  },
+  {
+    "step": 4,
+    "agent": "hotels",
+    "action": "propose",
+    "summary": "תקין: ETH-2+H-ETH-1, ETH-2+H-ETH-2, LON-2+H-LON-1, LON-2+H-LON-3, ETH-8+H-ETH-1, ETH-8+H-ETH-2 | חורג: -",
+    "round": 1
+  },
+  {
+    "step": 5,
+    "agent": "main",
+    "action": "propose",
+    "summary": "לסוכן הפעילויות: ETH-2+H-ETH-1, LON-2+H-LON-3, ETH-8+H-ETH-1",
+    "round": 1
+  },
+  {
+    "step": 6,
+    "agent": "activities",
+    "action": "propose",
+    "summary": "תקין: ETH-2+H-ETH-1, LON-2+H-LON-3, ETH-8+H-ETH-1 | חורג: -",
+    "round": 1
+  },
+  {
+    "step": 7,
+    "agent": "main",
+    "action": "propose",
+    "summary": "ETH-2+H-ETH-1, 22600 ILS, 8 הסברים",
+    "round": 1
+  },
+  {
+    "step": 8,
+    "agent": "checker",
+    "action": "veto",
+    "summary": "1 טעויות חובה: הטענה שהתוכנית באילת עדיפה על לונדון במספר המשאלות שלא התקיימו שגויה. לשתי התוכניות אין משאלות שלא התקיימו (missed_wishes ריק בשתיהן), ולכן אין הבדל. ההבדל הנכון הוא רק בעלות לקבוצה.",
+    "round": 1
+  },
+  {
+    "step": 9,
+    "agent": "main",
+    "action": "revise",
+    "summary": "לתיקון אצל: main, הסברים: 1",
+    "round": 1
+  },
+  {
+    "step": 10,
+    "agent": "main",
+    "action": "propose",
+    "summary": "נכתבו מחדש הסברים: 1. השאר לא השתנו",
+    "round": 1
+  },
+  {
+    "step": 11,
+    "agent": "checker",
+    "action": "veto",
+    "summary": "1 טעויות חובה: לא נכון שההבדל הוא רק בעלות. מלון H-LON-3 בלונדון לא שקט (2 כוכבים, בסיסי, ליד כביש ראשי), בעוד H-ETH-1 באילת שקט. גם מבנה הפעילויות שונה, כי בלונדון אין ברים או מועדונים מתאימים לדנה וחיי הלילה מוגבלים למופע.",
+    "round": 2
+  },
+  {
+    "step": 12,
+    "agent": "main",
+    "action": "revise",
+    "summary": "לתיקון אצל: main, הסברים: 1",
+    "round": 2
+  },
+  {
+    "step": 13,
+    "agent": "main",
+    "action": "propose",
+    "summary": "נכתבו מחדש הסברים: 1. השאר לא השתנו",
+    "round": 2
+  },
+  {
+    "step": 14,
+    "agent": "checker",
+    "action": "approve",
+    "summary": "אין טעויות חובה, 1 הערות איכות",
+    "round": 3
+  }
+]

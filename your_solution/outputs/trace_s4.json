@@ -1,0 +1,121 @@
+[
+  {
+    "step": 1,
+    "agent": "transport",
+    "action": "propose",
+    "summary": "תקין: LON-1, LON-2, LON-3, LON-4 | חורג: ETH-1, ETH-2, ETH-3, ETH-4, ETH-5, ETH-6, ETH-7, ETH-8, ETH-9, ATH-1, ATH-2, ATH-3, ATH-4",
+    "round": 1
+  },
+  {
+    "step": 2,
+    "agent": "main",
+    "action": "propose",
+    "summary": "לסוכן המלונות: LON-2, LON-4, LON-1",
+    "round": 1
+  },
+  {
+    "step": 3,
+    "agent": "hotels",
+    "action": "propose",
+    "summary": "תקין: - | חורג: LON-2+H-LON-1, LON-2+H-LON-3, LON-4+H-LON-1, LON-4+H-LON-3, LON-1+H-LON-1, LON-1+H-LON-3",
+    "round": 1
+  },
+  {
+    "step": 4,
+    "agent": "main",
+    "action": "propose",
+    "summary": "לסוכן המלונות: LON-3",
+    "round": 1
+  },
+  {
+    "step": 5,
+    "agent": "hotels",
+    "action": "propose",
+    "summary": "תקין: - | חורג: LON-3+H-LON-1, LON-3+H-LON-3",
+    "round": 1
+  },
+  {
+    "step": 6,
+    "agent": "main",
+    "action": "propose",
+    "summary": "אין תוכנית תקינה, בונים חלופות: ETH-2+H-ETH-1, ATH-2+H-ATH-2, LON-4+H-LON-3",
+    "round": 1
+  },
+  {
+    "step": 7,
+    "agent": "hotels",
+    "action": "propose",
+    "summary": "תקין: - | חורג: ETH-2+H-ETH-1, ETH-2+H-ETH-2, ATH-2+H-ATH-2",
+    "round": 1
+  },
+  {
+    "step": 8,
+    "agent": "activities",
+    "action": "propose",
+    "summary": "תקין: - | חורג: LON-4+H-LON-3, ETH-2+H-ETH-1, ATH-2+H-ATH-2",
+    "round": 1
+  },
+  {
+    "step": 9,
+    "agent": "main",
+    "action": "propose",
+    "summary": "3 חלופות ושאלה לנועה",
+    "round": 1
+  },
+  {
+    "step": 10,
+    "agent": "checker",
+    "action": "veto",
+    "summary": "7 טעויות חובה: המספר 5,680 לא מופיע במקורות של ההסבר | המספר 13,500 לא מופיע במקורות של ההסבר | הנימוק שגוי. מוזיאון האקרופוליס (A-ATH-02) וטברנה פלאקה (A-ATH-06) כלולים בתכנית, ושניהם מתאימים לדנה: ל-A-ATH-02 אין מדרגות, ול-A-ATH-06 יש 5 מדרגות מתוך מגבלה של 10. | הטענה שגויה. טברנה פלאקה מסומנת כמתאימה לצמחונים. | הטענה שגויה. שני האתרים כלולים בתכנית, והם מתאימים לדנה (0 ו-5 מדרגות). | הטענה שגויה. טברנה פלאקה מסומנת כצמחונית, ולכן אין סיבה לחשש לגבי איתי. | החמאם מופיע בתכנית רק פעם אחת, ביום השני (8.3). אין בו מופע ביום החמישי.",
+    "round": 1
+  },
+  {
+    "step": 11,
+    "agent": "main",
+    "action": "revise",
+    "summary": "לתיקון אצל: main",
+    "round": 1
+  },
+  {
+    "step": 12,
+    "agent": "main",
+    "action": "propose",
+    "summary": "3 חלופות ושאלה לנועה",
+    "round": 1
+  },
+  {
+    "step": 13,
+    "agent": "checker",
+    "action": "veto",
+    "summary": "1 טעויות חובה: הייד פארק מופיע בלוח שלוש פעמים (8, 9 ו-10 במרץ), ולא פעמיים. המוזיאון הבריטי מופיע פעמיים.",
+    "round": 2
+  },
+  {
+    "step": 14,
+    "agent": "main",
+    "action": "revise",
+    "summary": "לתיקון אצל: main",
+    "round": 2
+  },
+  {
+    "step": 15,
+    "agent": "main",
+    "action": "propose",
+    "summary": "3 חלופות ושאלה לנועה",
+    "round": 2
+  },
+  {
+    "step": 16,
+    "agent": "checker",
+    "action": "approve",
+    "summary": "אין טעויות חובה, 0 הערות איכות",
+    "round": 3
+  },
+  {
+    "step": 17,
+    "agent": "main",
+    "action": "escalate",
+    "summary": "נועה, איזו אפשרות את מאשרת? לונדון (LON-4+H-LON-3) דורשת אישור לחריגה מתקציב של 17,000 ש״ח, כך שהסך הכולל הוא 21,305 ש״ח. אילת (ETH-2+H-ETH-1) דורשת אישור לטיול בישראל ולא בחו״ל, והסך הכולל הוא 16,725 ש״ח. אתונה (ATH-2+H-ATH-2) דורשת אישור לנסיעה של יעל עם דרכון שפג לפני דרישת אזור שנגן, והסך הכולל הוא 16,860 ש״ח?",
+    "round": 3
+  }
+]

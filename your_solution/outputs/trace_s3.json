@@ -1,86 +1,93 @@
 [
   {
     "step": 1,
-    "agent": "main",
-    "action": "revise",
-    "summary": "transport: 5 טעויות מול הנתונים, למשל LON-1: is in 'over_limit', but it breaks nothing",
-    "round": 1
-  },
-  {
-    "step": 2,
     "agent": "transport",
     "action": "propose",
     "summary": "תקין: ETH-1, ETH-2, ETH-3, ETH-4, ETH-5, ETH-6, ETH-7, ETH-8, ETH-9, LON-1, LON-2, LON-3, LON-4 | חורג: ATH-1, ATH-2, ATH-3, ATH-4",
     "round": 1
   },
   {
-    "step": 3,
+    "step": 2,
     "agent": "main",
     "action": "propose",
     "summary": "לסוכן המלונות: ETH-2, LON-2, ETH-8",
     "round": 1
   },
   {
-    "step": 4,
-    "agent": "main",
-    "action": "revise",
-    "summary": "hotels: 4 טעויות מול הנתונים, למשל LON-2+H-LON-1: missing from the answer",
-    "round": 1
-  },
-  {
-    "step": 5,
+    "step": 3,
     "agent": "hotels",
     "action": "propose",
     "summary": "תקין: ETH-2+H-ETH-1, ETH-2+H-ETH-2, LON-2+H-LON-1, LON-2+H-LON-3, ETH-8+H-ETH-1, ETH-8+H-ETH-2 | חורג: -",
     "round": 1
   },
   {
-    "step": 6,
+    "step": 4,
     "agent": "main",
     "action": "propose",
     "summary": "לסוכן הפעילויות: ETH-2+H-ETH-1, LON-2+H-LON-3, ETH-8+H-ETH-1",
     "round": 1
   },
   {
-    "step": 7,
+    "step": 5,
     "agent": "activities",
     "action": "propose",
     "summary": "תקין: ETH-2+H-ETH-1, LON-2+H-LON-3, ETH-8+H-ETH-1 | חורג: -",
     "round": 1
   },
   {
-    "step": 8,
+    "step": 6,
     "agent": "main",
     "action": "propose",
-    "summary": "ETH-2+H-ETH-1, 19600 ILS, 7 הסברים",
+    "summary": "LON-2+H-LON-3, 25680 ILS, 7 הסברים",
+    "round": 1
+  },
+  {
+    "step": 7,
+    "agent": "checker",
+    "action": "veto",
+    "summary": "1 טעויות חובה: המחיר הנכון של התוכנית הזולה ביותר באילת (ETH) נמוך יותר: 16950 ש״ח, ולא 17750 ש״ח. 17750 הוא מחיר תוכנית אחרת (ETH-2+H-ETH-1).",
+    "round": 1
+  },
+  {
+    "step": 8,
+    "agent": "main",
+    "action": "revise",
+    "summary": "לתיקון אצל: main, הסברים: 7",
     "round": 1
   },
   {
     "step": 9,
-    "agent": "checker",
-    "action": "veto",
-    "summary": "2 טעויות חובה: הטענה שיש ארוחה צמחונית בכל יום שגויה. ביום 23 במרץ אין מסעדת הפרדס בתוכנית (ביום זה יש רק טיול ג'יפים וברים בטיילת). | ההשוואה לפי עלות שגויה. התוכנית שנבחרה (ETH-2+H-ETH-1) עולה 19600 ש\"ח, והאפשרות ETH-8+H-ETH-1 עולה 19150 ש\"ח, כלומר זולה יותר.",
+    "agent": "main",
+    "action": "propose",
+    "summary": "נכתבו מחדש הסברים: 7. השאר לא השתנו",
     "round": 1
   },
   {
     "step": 10,
-    "agent": "main",
-    "action": "revise",
-    "summary": "לתיקון אצל: main",
-    "round": 1
+    "agent": "checker",
+    "action": "veto",
+    "summary": "1 טעויות חובה: המלון שבתוכנית (H-LON-3) אינו שקט. הוא לודג' בסיסי ליד כביש ראשי, ולא מלון שקט. החדר היחיד של איתי הוא כן במלון הזה, אבל לא במלון שקט.",
+    "round": 2
   },
   {
     "step": 11,
     "agent": "main",
-    "action": "propose",
-    "summary": "ETH-2+H-ETH-1, 19600 ILS, 7 הסברים",
-    "round": 1
+    "action": "revise",
+    "summary": "לתיקון אצל: main, הסברים: 7",
+    "round": 2
   },
   {
     "step": 12,
+    "agent": "main",
+    "action": "propose",
+    "summary": "נכתבו מחדש הסברים: 7. השאר לא השתנו",
+    "round": 2
+  },
+  {
+    "step": 13,
     "agent": "checker",
     "action": "approve",
     "summary": "אין טעויות חובה, 0 הערות איכות",
-    "round": 2
+    "round": 3
   }
 ]
