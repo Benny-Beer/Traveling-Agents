@@ -2,7 +2,10 @@
   "mistakes": {
     "2": "failure 6: garbled word",
     "3": "failure 5: the nightlife wish was fully met",
-    "6": "failure 1: London is possible"
+    "6": "failure 1: London is possible",
+    "7": "wrong comparison: 6 steps is less than 10",
+    "8": "wrong comparison: Itai pays more than Ran",
+    "10": "20,030 is the whole plan, the activities are 7,630"
   },
   "plan": {
     "scenario_id": "s3",
@@ -333,6 +336,45 @@
         "sources": [
           "LON",
           "ATH",
+          "plan"
+        ]
+      },
+      {
+        "traveler_id": "dana",
+        "issue": "המלון H-LON-3 בלונדון.",
+        "decision": "המלון לא מתאים לדנה.",
+        "reason": "יש בו 6 מדרגות, יותר מהמגבלה של דנה.",
+        "sources": [
+          "dana",
+          "H-LON-3"
+        ]
+      },
+      {
+        "traveler_id": "ran",
+        "issue": "העלות של רן לעומת איתי.",
+        "decision": "שניהם באותה תוכנית.",
+        "reason": "רן משלם 3,810 ש\"ח, יותר מאיתי.",
+        "sources": [
+          "ran",
+          "itai"
+        ]
+      },
+      {
+        "traveler_id": "noa",
+        "issue": "טיול הג'יפים.",
+        "decision": "הטיול נשאר בתוכנית, למרות שהוא פחות מתאים לנועה.",
+        "reason": "הוא לא שקט, אבל הוא בטבע.",
+        "sources": [
+          "noa",
+          "A-ETH-02"
+        ]
+      },
+      {
+        "traveler_id": "noa",
+        "issue": "העלות של התוכנית.",
+        "decision": "התוכנית נשארת בתקציב הקבוצתי.",
+        "reason": "העלות של הפעילויות באילת היא 20,030 ש\"ח.",
+        "sources": [
           "plan"
         ]
       }

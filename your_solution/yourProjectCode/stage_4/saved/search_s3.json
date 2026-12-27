@@ -1,0 +1,1645 @@
+{
+  "plans": [
+    {
+      "combo_id": "ETH-2+H-ETH-1",
+      "missed_wishes": [],
+      "cost_so_far": 19600,
+      "group_left": 10400,
+      "personal_left": {
+        "ran": 2200
+      },
+      "pros": [
+        "כל הקבוצה יחד בכל הפעילויות, ואף אחד לא נשאר לבד",
+        "נועה מקבלת שקט וטבע: שנורקלינג, ספא ושייט שקיעה",
+        "איתי מקבל חיי לילה: בר ומועדון אלמוג וברי הטיילת",
+        "דנה לא משתתפת במצפה התת-ימי, כי יש בו מדרגות ספירלה",
+        "יש ארוחה צמחונית ביום, מתאימה לאיתי"
+      ],
+      "cons": [
+        "מסעדת הפרדס היא האפשרות הצמחונית היחידה, לכן היא מופיעה כמה פעמים",
+        "טיול הג'יפים רועש ועולה 220 ש\"ח לאדם",
+        "המצפה התת-ימי לא נכלל בתוכנית, כי דנה לא יכולה לעלות על המדרגות"
+      ],
+      "days": {
+        "2027-03-21": [
+          {
+            "activity_id": "A-ETH-01",
+            "start": "09:00",
+            "end": "12:00",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-06",
+            "start": "12:30",
+            "end": "14:00",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-07",
+            "start": "20:30",
+            "end": "23:30",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ],
+        "2027-03-22": [
+          {
+            "activity_id": "A-ETH-08",
+            "start": "10:00",
+            "end": "12:00",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-06",
+            "start": "12:30",
+            "end": "14:00",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-04",
+            "start": "17:00",
+            "end": "19:00",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ],
+        "2027-03-23": [
+          {
+            "activity_id": "A-ETH-02",
+            "start": "08:00",
+            "end": "13:00",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-10",
+            "start": "21:00",
+            "end": "23:30",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ],
+        "2027-03-24": [
+          {
+            "activity_id": "A-ETH-06",
+            "start": "12:30",
+            "end": "14:00",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-07",
+            "start": "20:30",
+            "end": "23:30",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ],
+        "2027-03-25": [
+          {
+            "activity_id": "A-ETH-01",
+            "start": "08:30",
+            "end": "11:30",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-06",
+            "start": "12:00",
+            "end": "13:30",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "combo_id": "LON-2+H-LON-3",
+      "missed_wishes": [],
+      "cost_so_far": 27730,
+      "group_left": 2270,
+      "personal_left": {
+        "ran": 550
+      },
+      "pros": [
+        "כל הקבוצה יחד בכל הפעילויות, ואף אחד לא נשאר לבד",
+        "נועה מקבלת שקט וטבע: הייד פארק, גני קיו ושוק קמדן",
+        "המוזיאון הבריטי וההייד פארק בחינם",
+        "איתי מקבל חיי לילה במופע בווסט אנד",
+        "יש ארוחה צמחונית ביום, מתאימה לאיתי"
+      ],
+      "cons": [
+        "המופע בווסט אנד יקר מאוד (420 ש\"ח לאדם) ויש רק אחד כזה בתוכנית, כדי לא לחרוג מהתקציב",
+        "רן נשאר עם 550 ש\"ח בלבד מהתקציב האישי שלו",
+        "מגדל לונדון לא נכלל, כי דנה לא יכולה להשתתף בו ויש בו מדרגות",
+        "הפעילויות בלילה מועטות, ולכן חיי הלילה של איתי מכוסים רק פעם אחת",
+        "הייד פארק מופיע פעמיים, כי אין פעילות טבע אחרת שמתאימה לכולם"
+      ],
+      "days": {
+        "2027-03-21": [
+          {
+            "activity_id": "A-LON-04",
+            "start": "11:45",
+            "end": "14:45",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-LON-05",
+            "start": "15:00",
+            "end": "16:30",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-LON-07",
+            "start": "19:30",
+            "end": "22:30",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ],
+        "2027-03-22": [
+          {
+            "activity_id": "A-LON-01",
+            "start": "10:00",
+            "end": "13:00",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-LON-05",
+            "start": "13:30",
+            "end": "15:00",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-LON-09",
+            "start": "15:00",
+            "end": "17:00",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ],
+        "2027-03-23": [
+          {
+            "activity_id": "A-LON-02",
+            "start": "10:00",
+            "end": "13:00",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-LON-10",
+            "start": "13:30",
+            "end": "16:30",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ],
+        "2027-03-24": [
+          {
+            "activity_id": "A-LON-09",
+            "start": "10:00",
+            "end": "12:00",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-LON-05",
+            "start": "12:30",
+            "end": "14:00",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ],
+        "2027-03-25": [
+          {
+            "activity_id": "A-LON-04",
+            "start": "10:00",
+            "end": "13:00",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "combo_id": "ETH-8+H-ETH-1",
+      "missed_wishes": [],
+      "cost_so_far": 19150,
+      "group_left": 10850,
+      "personal_left": {
+        "ran": 2290
+      },
+      "pros": [
+        "כל הקבוצה יחד בכל הפעילויות, ואף אחד לא נשאר לבד",
+        "נועה מקבלת שקט וטבע: שנורקלינג, ספא ושייט שקיעה",
+        "איתי מקבל חיי לילה: בר אלמוג וברי הטיילת",
+        "יש ארוחה צמחונית ביום, מתאימה לאיתי",
+        "העלות נמוכה יחסית, נשארים 10,850 ש\"ח בקבוצה"
+      ],
+      "cons": [
+        "ביום הראשון מתחילים אחר הצהריים, כי ההגעה מאוחרת",
+        "מסעדת הפרדס חוזרת כמה פעמים, כי היא האפשרות הצמחונית היחידה",
+        "טיול הג'יפים רועש ועולה 220 ש\"ח לאדם",
+        "המצפה התת-ימי לא נכלל, כי דנה לא יכולה לעלות על המדרגות"
+      ],
+      "days": {
+        "2027-03-21": [
+          {
+            "activity_id": "A-ETH-06",
+            "start": "13:30",
+            "end": "15:00",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-08",
+            "start": "15:30",
+            "end": "17:30",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-10",
+            "start": "21:00",
+            "end": "23:30",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ],
+        "2027-03-22": [
+          {
+            "activity_id": "A-ETH-01",
+            "start": "09:00",
+            "end": "12:00",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-06",
+            "start": "12:30",
+            "end": "14:00",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-04",
+            "start": "17:00",
+            "end": "19:00",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ],
+        "2027-03-23": [
+          {
+            "activity_id": "A-ETH-02",
+            "start": "08:00",
+            "end": "13:00",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-07",
+            "start": "20:30",
+            "end": "23:30",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ],
+        "2027-03-24": [
+          {
+            "activity_id": "A-ETH-08",
+            "start": "10:00",
+            "end": "12:00",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-06",
+            "start": "12:30",
+            "end": "14:00",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ],
+        "2027-03-25": [
+          {
+            "activity_id": "A-ETH-01",
+            "start": "08:30",
+            "end": "11:30",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-06",
+            "start": "12:00",
+            "end": "13:30",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "answers": {
+    "transport": {
+      "valid": [
+        {
+          "combo_id": "ETH-1",
+          "destination": "ETH",
+          "outbound": "T-ETH-F1",
+          "return": "T-ETH-R1",
+          "documents": [],
+          "cost_so_far": 2800,
+          "group_left": 27200,
+          "personal_left": {
+            "ran": 5440
+          },
+          "pros": [
+            "יעד בארץ, בלי דרכון ובלי מסמכים",
+            "נשארים 27,200 ש\"ח בקבוצה ו-5,440 ש\"ח לרן",
+            "יציאה 07:30 והגעה 08:25"
+          ],
+          "cons": [
+            "חזרה בשעה 12:30, לכן יום החזרה קצר"
+          ]
+        },
+        {
+          "combo_id": "ETH-2",
+          "destination": "ETH",
+          "outbound": "T-ETH-F1",
+          "return": "T-ETH-R2",
+          "documents": [],
+          "cost_so_far": 2800,
+          "group_left": 27200,
+          "personal_left": {
+            "ran": 5440
+          },
+          "pros": [
+            "יעד בארץ, בלי דרכון ובלי מסמכים",
+            "נשארים 27,200 ש\"ח בקבוצה ו-5,440 ש\"ח לרן",
+            "יציאה 07:30 והגעה 08:25",
+            "חזרה בערב, בשעה 19:30, ויום האחרון מנוצל יותר"
+          ],
+          "cons": [
+            "העלות גבוהה מהאפשרויות עם חזרה בבוקר"
+          ]
+        },
+        {
+          "combo_id": "ETH-3",
+          "destination": "ETH",
+          "outbound": "T-ETH-F1",
+          "return": "T-ETH-B2",
+          "documents": [],
+          "cost_so_far": 2000,
+          "group_left": 28000,
+          "personal_left": {
+            "ran": 5600
+          },
+          "pros": [
+            "המחיר הנמוך ביותר בין האפשרויות בארץ",
+            "נשארים 28,000 ש\"ח בקבוצה ו-5,600 ש\"ח לרן",
+            "יציאה 07:30 והגעה 08:25"
+          ],
+          "cons": [
+            "חזרה בשעה 09:00 והגעה בשעה 14:00, יום חזרה ארוך"
+          ]
+        },
+        {
+          "combo_id": "ETH-4",
+          "destination": "ETH",
+          "outbound": "T-ETH-F2",
+          "return": "T-ETH-R1",
+          "documents": [],
+          "cost_so_far": 2800,
+          "group_left": 27200,
+          "personal_left": {
+            "ran": 5440
+          },
+          "pros": [
+            "יעד בארץ, בלי דרכון ובלי מסמכים",
+            "נשארים 27,200 ש\"ח בקבוצה ו-5,440 ש\"ח לרן"
+          ],
+          "cons": [
+            "יציאה בשעה 17:30 והגעה בשעה 18:25, יום ההגעה קצר",
+            "חזרה בשעה 12:30"
+          ]
+        },
+        {
+          "combo_id": "ETH-5",
+          "destination": "ETH",
+          "outbound": "T-ETH-F2",
+          "return": "T-ETH-R2",
+          "documents": [],
+          "cost_so_far": 2800,
+          "group_left": 27200,
+          "personal_left": {
+            "ran": 5440
+          },
+          "pros": [
+            "יעד בארץ, בלי דרכון ובלי מסמכים",
+            "נשארים 27,200 ש\"ח בקבוצה ו-5,440 ש\"ח לרן"
+          ],
+          "cons": [
+            "יציאה בשעה 17:30 והגעה בשעה 18:25, יום ההגעה קצר",
+            "חזרה בערב בשעה 19:30"
+          ]
+        },
+        {
+          "combo_id": "ETH-6",
+          "destination": "ETH",
+          "outbound": "T-ETH-F2",
+          "return": "T-ETH-B2",
+          "documents": [],
+          "cost_so_far": 2000,
+          "group_left": 28000,
+          "personal_left": {
+            "ran": 5600
+          },
+          "pros": [
+            "המחיר הנמוך ביותר בין האפשרויות בארץ",
+            "נשארים 28,000 ש\"ח בקבוצה ו-5,600 ש\"ח לרן"
+          ],
+          "cons": [
+            "יציאה בשעה 17:30 והגעה בשעה 18:25, יום ההגעה קצר",
+            "חזרה בשעה 09:00 והגעה בשעה 14:00"
+          ]
+        },
+        {
+          "combo_id": "ETH-7",
+          "destination": "ETH",
+          "outbound": "T-ETH-B1",
+          "return": "T-ETH-R1",
+          "documents": [],
+          "cost_so_far": 2000,
+          "group_left": 28000,
+          "personal_left": {
+            "ran": 5600
+          },
+          "pros": [
+            "נשארים 28,000 ש\"ח בקבוצה ו-5,600 ש\"ח לרן",
+            "יעד בארץ, בלי דרכון ובלי מסמכים"
+          ],
+          "cons": [
+            "יציאה 08:00 והגעה בשעה 13:00, יום ההגעה קצר",
+            "חזרה בשעה 12:30"
+          ]
+        },
+        {
+          "combo_id": "ETH-8",
+          "destination": "ETH",
+          "outbound": "T-ETH-B1",
+          "return": "T-ETH-R2",
+          "documents": [],
+          "cost_so_far": 2000,
+          "group_left": 28000,
+          "personal_left": {
+            "ran": 5600
+          },
+          "pros": [
+            "נשארים 28,000 ש\"ח בקבוצה ו-5,600 ש\"ח לרן",
+            "חזרה בערב בשעה 19:30"
+          ],
+          "cons": [
+            "יציאה 08:00 והגעה בשעה 13:00, יום ההגעה קצר"
+          ]
+        },
+        {
+          "combo_id": "ETH-9",
+          "destination": "ETH",
+          "outbound": "T-ETH-B1",
+          "return": "T-ETH-B2",
+          "documents": [],
+          "cost_so_far": 1200,
+          "group_left": 28800,
+          "personal_left": {
+            "ran": 5760
+          },
+          "pros": [
+            "המחיר הנמוך ביותר מכל האפשרויות",
+            "נשארים 28,800 ש\"ח בקבוצה ו-5,760 ש\"ח לרן"
+          ],
+          "cons": [
+            "יציאה 08:00 והגעה בשעה 13:00, יום ההגעה קצר",
+            "חזרה בשעה 09:00 והגעה בשעה 14:00, יום חזרה ארוך"
+          ]
+        },
+        {
+          "combo_id": "LON-1",
+          "destination": "LON",
+          "outbound": "T-LON-F1",
+          "return": "T-LON-R1",
+          "documents": [
+            "DOC-UK-ETA"
+          ],
+          "cost_so_far": 16625,
+          "group_left": 13375,
+          "personal_left": {
+            "ran": 2675
+          },
+          "pros": [
+            "יציאה 07:00 והגעה בשעה 10:30, יום ההגעה מנוצל יותר"
+          ],
+          "cons": [
+            "נשארים רק 13,375 ש\"ח בקבוצה ו-2,675 ש\"ח לרן",
+            "דורש אישור ETA לבריטניה",
+            "חזרה בשעה 11:00 והגעה בשעה 16:30"
+          ]
+        },
+        {
+          "combo_id": "LON-2",
+          "destination": "LON",
+          "outbound": "T-LON-F1",
+          "return": "T-LON-R2",
+          "documents": [
+            "DOC-UK-ETA"
+          ],
+          "cost_so_far": 16125,
+          "group_left": 13875,
+          "personal_left": {
+            "ran": 2775
+          },
+          "pros": [
+            "יציאה 07:00 והגעה בשעה 10:30",
+            "חזרה בערב בשעה 17:30 והגעה בשעה 23:00"
+          ],
+          "cons": [
+            "נשארים 13,875 ש\"ח בקבוצה ו-2,775 ש\"ח לרן",
+            "דורש אישור ETA לבריטניה"
+          ]
+        },
+        {
+          "combo_id": "LON-3",
+          "destination": "LON",
+          "outbound": "T-LON-F2",
+          "return": "T-LON-R1",
+          "documents": [
+            "DOC-UK-ETA"
+          ],
+          "cost_so_far": 16125,
+          "group_left": 13875,
+          "personal_left": {
+            "ran": 2775
+          },
+          "pros": [
+            "נשארים 13,875 ש\"ח בקבוצה ו-2,775 ש\"ח לרן"
+          ],
+          "cons": [
+            "יציאה בשעה 13:30 והגעה בשעה 17:00, יום ההגעה קצר",
+            "דורש אישור ETA לבריטניה",
+            "חזרה בשעה 11:00 והגעה בשעה 16:30"
+          ]
+        },
+        {
+          "combo_id": "LON-4",
+          "destination": "LON",
+          "outbound": "T-LON-F2",
+          "return": "T-LON-R2",
+          "documents": [
+            "DOC-UK-ETA"
+          ],
+          "cost_so_far": 15625,
+          "group_left": 14375,
+          "personal_left": {
+            "ran": 2875
+          },
+          "pros": [
+            "העלות הנמוכה ביותר בלונדון",
+            "נשארים 14,375 ש\"ח בקבוצה ו-2,875 ש\"ח לרן",
+            "חזרה בערב בשעה 17:30 והגעה בשעה 23:00"
+          ],
+          "cons": [
+            "יציאה בשעה 13:30 והגעה בשעה 17:00, יום ההגעה קצר",
+            "דורש אישור ETA לבריטניה"
+          ]
+        }
+      ],
+      "over_limit": [
+        {
+          "combo_id": "ATH-1",
+          "destination": "ATH",
+          "outbound": "T-ATH-F1",
+          "return": "T-ATH-R1",
+          "documents": [],
+          "cost_so_far": 7125,
+          "group_left": 22875,
+          "personal_left": {
+            "ran": 4575
+          },
+          "pros": [
+            "יציאה 06:30 והגעה בשעה 09:15",
+            "נשארים 22,875 ש\"ח בקבוצה ו-4,575 ש\"ח לרן"
+          ],
+          "cons": [
+            "הדרכון של יעל פג ב-20 במאי 2027, ואינו תקף לשנגן עד 25 ביוני 2027",
+            "חזרה בשעה 10:30 והגעה בשעה 13:15"
+          ],
+          "relaxes": [
+            "passport"
+          ],
+          "reason": "הדרכון של יעל לא עומד בדרישת שנגן: הוא חייב להיות תקף לפחות 3 חודשים אחרי היציאה"
+        },
+        {
+          "combo_id": "ATH-2",
+          "destination": "ATH",
+          "outbound": "T-ATH-F1",
+          "return": "T-ATH-R2",
+          "documents": [],
+          "cost_so_far": 7375,
+          "group_left": 22625,
+          "personal_left": {
+            "ran": 4525
+          },
+          "pros": [
+            "יציאה 06:30 והגעה בשעה 09:15",
+            "חזרה בערב בשעה 19:30 והגעה בשעה 22:15",
+            "נשארים 22,625 ש\"ח בקבוצה ו-4,525 ש\"ח לרן"
+          ],
+          "cons": [
+            "הדרכון של יעל פג ב-20 במאי 2027, ואינו תקף לשנגן עד 25 ביוני 2027"
+          ],
+          "relaxes": [
+            "passport"
+          ],
+          "reason": "הדרכון של יעל לא עומד בדרישת שנגן: הוא חייב להיות תקף לפחות 3 חודשים אחרי היציאה"
+        },
+        {
+          "combo_id": "ATH-3",
+          "destination": "ATH",
+          "outbound": "T-ATH-F2",
+          "return": "T-ATH-R1",
+          "documents": [],
+          "cost_so_far": 7375,
+          "group_left": 22625,
+          "personal_left": {
+            "ran": 4525
+          },
+          "pros": [
+            "נשארים 22,625 ש\"ח בקבוצה ו-4,525 ש\"ח לרן"
+          ],
+          "cons": [
+            "יציאה בשעה 14:00 והגעה בשעה 16:45",
+            "חזרה בשעה 10:30 והגעה בשעה 13:15",
+            "הדרכון של יעל פג ב-20 במאי 2027, ואינו תקף לשנגן עד 25 ביוני 2027"
+          ],
+          "relaxes": [
+            "passport"
+          ],
+          "reason": "הדרכון של יעל לא עומד בדרישת שנגן: הוא חייב להיות תקף לפחות 3 חודשים אחרי היציאה"
+        },
+        {
+          "combo_id": "ATH-4",
+          "destination": "ATH",
+          "outbound": "T-ATH-F2",
+          "return": "T-ATH-R2",
+          "documents": [],
+          "cost_so_far": 7625,
+          "group_left": 22375,
+          "personal_left": {
+            "ran": 4475
+          },
+          "pros": [
+            "נשארים 22,375 ש\"ח בקבוצה ו-4,475 ש\"ח לרן",
+            "חזרה בערב בשעה 19:30 והגעה בשעה 22:15"
+          ],
+          "cons": [
+            "יציאה בשעה 14:00 והגעה בשעה 16:45, יום ההגעה קצר",
+            "הדרכון של יעל פג ב-20 במאי 2027, ואינו תקף לשנגן עד 25 ביוני 2027"
+          ],
+          "relaxes": [
+            "passport"
+          ],
+          "reason": "הדרכון של יעל לא עומד בדרישת שנגן: הוא חייב להיות תקף לפחות 3 חודשים אחרי היציאה"
+        }
+      ]
+    },
+    "hotels": {
+      "valid": [
+        {
+          "combo_id": "ETH-2+H-ETH-1",
+          "transport_combo": "ETH-2",
+          "hotel": "H-ETH-1",
+          "rooms": {
+            "noa": "double_1",
+            "dana": "double_1",
+            "itai": "single",
+            "ran": "double_2",
+            "yael": "double_2"
+          },
+          "cost_so_far": 12400,
+          "group_left": 17600,
+          "personal_left": {
+            "ran": 3640
+          },
+          "pros": [
+            "שקט, וזה מתאים לנועה שרוצה שקט",
+            "0 מדרגות, ומתאים לדנה שלא יכולה לעלות על יותר מ-10 מדרגות",
+            "חדרי קומת קרקע, רחוק מהטיילת",
+            "נשארים 17,600 ש\"ח בקבוצה ו-3,640 ש\"ח לרן"
+          ],
+          "cons": [
+            "לא מתאים לחיי הלילה שאיתי רוצה",
+            "מלון 4 כוכבים, העלות גבוהה יותר"
+          ]
+        },
+        {
+          "combo_id": "ETH-2+H-ETH-2",
+          "transport_combo": "ETH-2",
+          "hotel": "H-ETH-2",
+          "rooms": {
+            "noa": "double_1",
+            "dana": "double_1",
+            "itai": "single",
+            "ran": "double_2",
+            "yael": "double_2"
+          },
+          "cost_so_far": 10400,
+          "group_left": 19600,
+          "personal_left": {
+            "ran": 4040
+          },
+          "pros": [
+            "במרכז הבילוי, מתאים לאיתי שרוצה חיי לילה",
+            "4 מדרגות, בתוך המגבלה של דנה (עד 10)",
+            "נשארים 19,600 ש\"ח בקבוצה ו-4,040 ש\"ח לרן",
+            "המחיר הנמוך ביותר מבין האפשרויות של ETH-2"
+          ],
+          "cons": [
+            "רועש בערבים, וזה נוגד את הרצון לשקט של נועה",
+            "לא שקט, ולכן פחות מתאים לנועה"
+          ]
+        },
+        {
+          "combo_id": "LON-2+H-LON-1",
+          "transport_combo": "LON-2",
+          "hotel": "H-LON-1",
+          "rooms": {
+            "noa": "double_1",
+            "dana": "double_1",
+            "itai": "single",
+            "ran": "double_2",
+            "yael": "double_2"
+          },
+          "cost_so_far": 26125,
+          "group_left": 3875,
+          "personal_left": {
+            "ran": 975
+          },
+          "pros": [
+            "מלון 4 כוכבים ליד תחנת הרכבת",
+            "יש מעלית, וזה מתאים לדנה",
+            "2 מדרגות בלבד, בתוך המגבלה של דנה"
+          ],
+          "cons": [
+            "לא שקט, וזה לא מתאים לנועה",
+            "נשארים רק 3,875 ש\"ח בקבוצה ו-975 ש\"ח לרן, תקציב צפוף מאוד",
+            "מלון היקר ביותר מבין האפשרויות"
+          ]
+        },
+        {
+          "combo_id": "LON-2+H-LON-3",
+          "transport_combo": "LON-2",
+          "hotel": "H-LON-3",
+          "rooms": {
+            "noa": "double_1",
+            "dana": "double_1",
+            "itai": "single",
+            "ran": "double_2",
+            "yael": "double_2"
+          },
+          "cost_so_far": 21805,
+          "group_left": 8195,
+          "personal_left": {
+            "ran": 1735
+          },
+          "pros": [
+            "מלון תקציבי, נשארים 8,195 ש\"ח בקבוצה ו-1,735 ש\"ח לרן",
+            "6 מדרגות, בתוך המגבלה של דנה (עד 10)",
+            "בצ'לסי, אזור שאפשר להגיע אליו בקלות"
+          ],
+          "cons": [
+            "לא שקט, וזה לא מתאים לנועה",
+            "מלון 2 כוכבים בסיסי, ליד כביש ראשי",
+            "לא מתאים לחיי הלילה שאיתי רוצה"
+          ]
+        },
+        {
+          "combo_id": "ETH-8+H-ETH-1",
+          "transport_combo": "ETH-8",
+          "hotel": "H-ETH-1",
+          "rooms": {
+            "noa": "double_1",
+            "dana": "double_1",
+            "itai": "single",
+            "ran": "double_2",
+            "yael": "double_2"
+          },
+          "cost_so_far": 11600,
+          "group_left": 18400,
+          "personal_left": {
+            "ran": 3800
+          },
+          "pros": [
+            "שקט, וזה מתאים לנועה",
+            "0 מדרגות, מתאים לדנה",
+            "חדרי קומת קרקע, רחוק מהטיילת",
+            "נשארים 18,400 ש\"ח בקבוצה ו-3,800 ש\"ח לרן"
+          ],
+          "cons": [
+            "לא מתאים לחיי הלילה שאיתי רוצה",
+            "מלון 4 כוכבים, העלות גבוהה יותר מהמלון השני"
+          ]
+        },
+        {
+          "combo_id": "ETH-8+H-ETH-2",
+          "transport_combo": "ETH-8",
+          "hotel": "H-ETH-2",
+          "rooms": {
+            "noa": "double_1",
+            "dana": "double_1",
+            "itai": "single",
+            "ran": "double_2",
+            "yael": "double_2"
+          },
+          "cost_so_far": 9600,
+          "group_left": 20400,
+          "personal_left": {
+            "ran": 4200
+          },
+          "pros": [
+            "במרכז הבילוי, מתאים לאיתי שרוצה חיי לילה",
+            "4 מדרגות, בתוך המגבלה של דנה (עד 10)",
+            "נשארים 20,400 ש\"ח בקבוצה ו-4,200 ש\"ח לרן",
+            "המחיר הנמוך ביותר מבין האפשרויות"
+          ],
+          "cons": [
+            "רועש בערבים, וזה נוגד את הרצון לשקט של נועה",
+            "לא שקט, ולכן פחות מתאים לנועה"
+          ]
+        }
+      ],
+      "over_limit": []
+    },
+    "activities": {
+      "valid": [
+        {
+          "combo_id": "ETH-2+H-ETH-1",
+          "missed_wishes": [],
+          "cost_so_far": 19600,
+          "group_left": 10400,
+          "personal_left": {
+            "ran": 2200
+          },
+          "pros": [
+            "כל הקבוצה יחד בכל הפעילויות, ואף אחד לא נשאר לבד",
+            "נועה מקבלת שקט וטבע: שנורקלינג, ספא ושייט שקיעה",
+            "איתי מקבל חיי לילה: בר ומועדון אלמוג וברי הטיילת",
+            "דנה לא משתתפת במצפה התת-ימי, כי יש בו מדרגות ספירלה",
+            "יש ארוחה צמחונית ביום, מתאימה לאיתי"
+          ],
+          "cons": [
+            "מסעדת הפרדס היא האפשרות הצמחונית היחידה, לכן היא מופיעה כמה פעמים",
+            "טיול הג'יפים רועש ועולה 220 ש\"ח לאדם",
+            "המצפה התת-ימי לא נכלל בתוכנית, כי דנה לא יכולה לעלות על המדרגות"
+          ],
+          "days": {
+            "2027-03-21": [
+              {
+                "activity_id": "A-ETH-01",
+                "start": "09:00",
+                "end": "12:00",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "activity_id": "A-ETH-06",
+                "start": "12:30",
+                "end": "14:00",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "activity_id": "A-ETH-07",
+                "start": "20:30",
+                "end": "23:30",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              }
+            ],
+            "2027-03-22": [
+              {
+                "activity_id": "A-ETH-08",
+                "start": "10:00",
+                "end": "12:00",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "activity_id": "A-ETH-06",
+                "start": "12:30",
+                "end": "14:00",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "activity_id": "A-ETH-04",
+                "start": "17:00",
+                "end": "19:00",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              }
+            ],
+            "2027-03-23": [
+              {
+                "activity_id": "A-ETH-02",
+                "start": "08:00",
+                "end": "13:00",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "activity_id": "A-ETH-10",
+                "start": "21:00",
+                "end": "23:30",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              }
+            ],
+            "2027-03-24": [
+              {
+                "activity_id": "A-ETH-06",
+                "start": "12:30",
+                "end": "14:00",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "activity_id": "A-ETH-07",
+                "start": "20:30",
+                "end": "23:30",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              }
+            ],
+            "2027-03-25": [
+              {
+                "activity_id": "A-ETH-01",
+                "start": "08:30",
+                "end": "11:30",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "activity_id": "A-ETH-06",
+                "start": "12:00",
+                "end": "13:30",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "combo_id": "LON-2+H-LON-3",
+          "missed_wishes": [],
+          "cost_so_far": 27730,
+          "group_left": 2270,
+          "personal_left": {
+            "ran": 550
+          },
+          "pros": [
+            "כל הקבוצה יחד בכל הפעילויות, ואף אחד לא נשאר לבד",
+            "נועה מקבלת שקט וטבע: הייד פארק, גני קיו ושוק קמדן",
+            "המוזיאון הבריטי וההייד פארק בחינם",
+            "איתי מקבל חיי לילה במופע בווסט אנד",
+            "יש ארוחה צמחונית ביום, מתאימה לאיתי"
+          ],
+          "cons": [
+            "המופע בווסט אנד יקר מאוד (420 ש\"ח לאדם) ויש רק אחד כזה בתוכנית, כדי לא לחרוג מהתקציב",
+            "רן נשאר עם 550 ש\"ח בלבד מהתקציב האישי שלו",
+            "מגדל לונדון לא נכלל, כי דנה לא יכולה להשתתף בו ויש בו מדרגות",
+            "הפעילויות בלילה מועטות, ולכן חיי הלילה של איתי מכוסים רק פעם אחת",
+            "הייד פארק מופיע פעמיים, כי אין פעילות טבע אחרת שמתאימה לכולם"
+          ],
+          "days": {
+            "2027-03-21": [
+              {
+                "activity_id": "A-LON-04",
+                "start": "11:45",
+                "end": "14:45",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "activity_id": "A-LON-05",
+                "start": "15:00",
+                "end": "16:30",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "activity_id": "A-LON-07",
+                "start": "19:30",
+                "end": "22:30",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              }
+            ],
+            "2027-03-22": [
+              {
+                "activity_id": "A-LON-01",
+                "start": "10:00",
+                "end": "13:00",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "activity_id": "A-LON-05",
+                "start": "13:30",
+                "end": "15:00",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "activity_id": "A-LON-09",
+                "start": "15:00",
+                "end": "17:00",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              }
+            ],
+            "2027-03-23": [
+              {
+                "activity_id": "A-LON-02",
+                "start": "10:00",
+                "end": "13:00",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "activity_id": "A-LON-10",
+                "start": "13:30",
+                "end": "16:30",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              }
+            ],
+            "2027-03-24": [
+              {
+                "activity_id": "A-LON-09",
+                "start": "10:00",
+                "end": "12:00",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "activity_id": "A-LON-05",
+                "start": "12:30",
+                "end": "14:00",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              }
+            ],
+            "2027-03-25": [
+              {
+                "activity_id": "A-LON-04",
+                "start": "10:00",
+                "end": "13:00",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "combo_id": "ETH-8+H-ETH-1",
+          "missed_wishes": [],
+          "cost_so_far": 19150,
+          "group_left": 10850,
+          "personal_left": {
+            "ran": 2290
+          },
+          "pros": [
+            "כל הקבוצה יחד בכל הפעילויות, ואף אחד לא נשאר לבד",
+            "נועה מקבלת שקט וטבע: שנורקלינג, ספא ושייט שקיעה",
+            "איתי מקבל חיי לילה: בר אלמוג וברי הטיילת",
+            "יש ארוחה צמחונית ביום, מתאימה לאיתי",
+            "העלות נמוכה יחסית, נשארים 10,850 ש\"ח בקבוצה"
+          ],
+          "cons": [
+            "ביום הראשון מתחילים אחר הצהריים, כי ההגעה מאוחרת",
+            "מסעדת הפרדס חוזרת כמה פעמים, כי היא האפשרות הצמחונית היחידה",
+            "טיול הג'יפים רועש ועולה 220 ש\"ח לאדם",
+            "המצפה התת-ימי לא נכלל, כי דנה לא יכולה לעלות על המדרגות"
+          ],
+          "days": {
+            "2027-03-21": [
+              {
+                "activity_id": "A-ETH-06",
+                "start": "13:30",
+                "end": "15:00",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "activity_id": "A-ETH-08",
+                "start": "15:30",
+                "end": "17:30",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "activity_id": "A-ETH-10",
+                "start": "21:00",
+                "end": "23:30",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              }
+            ],
+            "2027-03-22": [
+              {
+                "activity_id": "A-ETH-01",
+                "start": "09:00",
+                "end": "12:00",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "activity_id": "A-ETH-06",
+                "start": "12:30",
+                "end": "14:00",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "activity_id": "A-ETH-04",
+                "start": "17:00",
+                "end": "19:00",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              }
+            ],
+            "2027-03-23": [
+              {
+                "activity_id": "A-ETH-02",
+                "start": "08:00",
+                "end": "13:00",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "activity_id": "A-ETH-07",
+                "start": "20:30",
+                "end": "23:30",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              }
+            ],
+            "2027-03-24": [
+              {
+                "activity_id": "A-ETH-08",
+                "start": "10:00",
+                "end": "12:00",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "activity_id": "A-ETH-06",
+                "start": "12:30",
+                "end": "14:00",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              }
+            ],
+            "2027-03-25": [
+              {
+                "activity_id": "A-ETH-01",
+                "start": "08:30",
+                "end": "11:30",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "activity_id": "A-ETH-06",
+                "start": "12:00",
+                "end": "13:30",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "over_limit": []
+    }
+  },
+  "unproven": [],
+  "trace": [
+    {
+      "step": 1,
+      "agent": "main",
+      "action": "revise",
+      "summary": "transport: 5 טעויות מול הנתונים, למשל LON-1: is in 'over_limit', but it breaks nothing",
+      "round": 1
+    },
+    {
+      "step": 2,
+      "agent": "transport",
+      "action": "propose",
+      "summary": "תקין: ETH-1, ETH-2, ETH-3, ETH-4, ETH-5, ETH-6, ETH-7, ETH-8, ETH-9, LON-1, LON-2, LON-3, LON-4 | חורג: ATH-1, ATH-2, ATH-3, ATH-4",
+      "round": 1
+    },
+    {
+      "step": 3,
+      "agent": "main",
+      "action": "propose",
+      "summary": "לסוכן המלונות: ETH-2, LON-2, ETH-8",
+      "round": 1
+    },
+    {
+      "step": 4,
+      "agent": "main",
+      "action": "revise",
+      "summary": "hotels: 4 טעויות מול הנתונים, למשל LON-2+H-LON-1: missing from the answer",
+      "round": 1
+    },
+    {
+      "step": 5,
+      "agent": "hotels",
+      "action": "propose",
+      "summary": "תקין: ETH-2+H-ETH-1, ETH-2+H-ETH-2, LON-2+H-LON-1, LON-2+H-LON-3, ETH-8+H-ETH-1, ETH-8+H-ETH-2 | חורג: -",
+      "round": 1
+    },
+    {
+      "step": 6,
+      "agent": "main",
+      "action": "propose",
+      "summary": "לסוכן הפעילויות: ETH-2+H-ETH-1, LON-2+H-LON-3, ETH-8+H-ETH-1",
+      "round": 1
+    },
+    {
+      "step": 7,
+      "agent": "activities",
+      "action": "propose",
+      "summary": "תקין: ETH-2+H-ETH-1, LON-2+H-LON-3, ETH-8+H-ETH-1 | חורג: -",
+      "round": 1
+    }
+  ]
+}

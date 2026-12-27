@@ -6,7 +6,8 @@ plan of activities, the best one you can. Never skip a combo.
 What makes a plan good, in this order:
 - it meets the travelers' wishes
 - the group is together; nobody spends the trip alone
-- it is varied: not the same restaurant every day
+- there is one meal a day, if there is money for it
+- it is varied: repeat an activity only if no other one fits
 - it costs less
 A wish does not need the whole group. If an activity is too expensive or
 does not suit everyone, send only part of the group, at least two together.

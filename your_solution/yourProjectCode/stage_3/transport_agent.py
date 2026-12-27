@@ -109,7 +109,12 @@ class TransportAgent(BaseAgent):
         raise ValueError(f"unknown tool {name}")
 
     def output_schema(self):
-        return options_schema(self.scenario, OWN_FIELDS)
+        def ids(direction):  # a closed list, so Claude can't add words to an id
+            return {"type": "string", "enum": [t["id"] for t in self.world.transport if t["direction"] == direction]}
+
+        city = {"type": "string", "enum": self.scenario["destinations_allowed"]}
+        return options_schema(self.scenario, {**OWN_FIELDS, "destination": city,
+                                              "outbound": ids("outbound"), "return": ids("return")})
 
     def check(self, answer):
         """Compare the answer with the data. An empty list means it matches."""

@@ -1,8 +1,11 @@
 """
 checker_exam.py  -  an exam for the checker, where we know the right answers.
 
-checker_exam.json holds the real s3 plan from stage 1, with its 6 explanations.
-"mistakes" says which of them are wrong (failures 1, 5 and 6 in the failure log).
+checker_exam.json holds the real s3 plan from stage 1, with its 6 explanations
+(failures 1, 5 and 6 in the failure log), and 4 more that we added: two wrong
+comparisons and a wrong name for a number, like in stage 4, and an opinion, which
+is not a mistake.
+"mistakes" says which explanations are wrong.
 A good checker finds them all, and doesn't reject the other explanations.
 """
 import os

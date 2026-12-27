@@ -14,6 +14,7 @@ import anthropic
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MAX_TURNS = 10  # safety net: stop if the loop runs away
+TOKENS = {}  # agent name -> [tokens in, tokens out], for the whole run
 
 try:  # optional: read ANTHROPIC_API_KEY from a .env file
     from dotenv import load_dotenv
@@ -54,8 +55,9 @@ class BaseAgent:
     def run(self, task):
         """Send the task (a dict) to Claude, run the tools it asks for, return its JSON answer."""
         messages = [{"role": "user", "content": json.dumps(task, ensure_ascii=False)}]
+        tools = self.tool_definitions()  # once: the API doesn't allow a change in the middle of a conversation
         for _ in range(MAX_TURNS):
-            response = self.ask_claude(messages)
+            response = self.ask_claude(messages, tools)
             if response.stop_reason == "end_turn":  # no more tools: this is the final JSON
                 texts = [b.text for b in response.content if b.type == "text"]
                 if not texts:
@@ -67,7 +69,7 @@ class BaseAgent:
             messages.append({"role": "user", "content": self.answer_tool_calls(response)})
         raise RuntimeError(f"{self.name}: no answer after {MAX_TURNS} turns")
 
-    def ask_claude(self, messages):
+    def ask_claude(self, messages, tools):
         """One API call. Also counts the tokens."""
         extra = {}
         if "haiku" not in MODEL:  # Haiku has no server-side fallback
@@ -76,7 +78,7 @@ class BaseAgent:
             model=MODEL,
             max_tokens=32000,
             system=load_prompt(self.name),
-            tools=self.tool_definitions(),
+            tools=tools,
             messages=messages,
             output_config={"effort": "medium",
                            "format": {"type": "json_schema", "schema": self.output_schema()}},
@@ -84,9 +86,13 @@ class BaseAgent:
         ) as stream:
             response = stream.get_final_message()
         usage = response.usage
-        self.tokens_in += (usage.input_tokens + (usage.cache_read_input_tokens or 0)
-                           + (usage.cache_creation_input_tokens or 0))
+        tokens_in = (usage.input_tokens + (usage.cache_read_input_tokens or 0)
+                     + (usage.cache_creation_input_tokens or 0))
+        self.tokens_in += tokens_in
         self.tokens_out += usage.output_tokens
+        total = TOKENS.setdefault(self.name, [0, 0])
+        total[0] += tokens_in
+        total[1] += usage.output_tokens
         return response
 
     def answer_tool_calls(self, response):
