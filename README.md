@@ -8,11 +8,23 @@ If no trip can meet every rule, the team offers full alternatives and asks Noa, 
 ## How to run
 
 1. `pip install -r your_solution/yourProjectCode/requirements.txt`
-2. Copy `.env.example` to a new file called `.env`, and put your API key in it.
+2. In `your_solution/yourProjectCode`, copy `.env.example` to a new file called `.env`, and put your API key in it.
 3. `cd your_solution/yourProjectCode/stage_4`
 4. `python run.py s1` (or `s2`, `s3`, `s4`)
 
 The plan and the log of the run are saved in `your_solution/outputs`.
+
+Two options make a run cheaper:
+
+- `python run.py s1 --resume` continues a search that stopped in the middle.
+- `python run.py s1 --saved` skips the search and uses the last one.
+
+## How to run the tests
+
+The tests don't call Claude, so they need no API key and cost nothing. GitHub also runs them on every push.
+
+1. `cd your_solution/yourProjectCode`
+2. `pytest stage_3 stage_4`
 
 ## See the results
 
