@@ -6,10 +6,11 @@ The transport, hotels and activities agents all answer with the same two lists:
     over_limit  options that break something Noa may relax, with the reason
 This file describes that structure, and checks an answer against the data.
 """
+from constants import RELAX_LABELS
+
 TEXT = {"type": "string"}
 NUMBER = {"type": "number"}
 TEXTS = {"type": "array", "items": TEXT}
-RELAXES = ["budget", "passport", "abroad_only"]  # what Noa may relax
 
 
 def obj(properties):
@@ -30,7 +31,7 @@ def options_schema(scenario, own_fields):
         "pros": TEXTS,
         "cons": TEXTS,
     }
-    broken = {"relaxes": {"type": "array", "items": {"type": "string", "enum": RELAXES}},
+    broken = {"relaxes": {"type": "array", "items": {"type": "string", "enum": list(RELAX_LABELS)}},
               "reason": TEXT}
     return obj({
         "valid": {"type": "array", "items": obj(option)},

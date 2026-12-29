@@ -9,6 +9,7 @@ import sys
 
 from activities_agent import missed_wishes
 from base_agent import HERE
+from constants import QUIET
 from output_format import TEXT, obj
 from transport_agent import passport_problems
 
@@ -44,7 +45,7 @@ def missed_quiet(scenario, world, hotel_id):
     """The travelers who asked for quiet and got a noisy hotel: ["noa: שקט"]. The activities agent
     can't change the hotel, so its missed_wishes are only about activities."""
     quiet = {hotel["id"]: hotel["quiet"] for hotel in world.hotels}[hotel_id]
-    return [f"{t['id']}: שקט" for t in scenario["travelers"] if "שקט" in t["wishes"] and not quiet]
+    return [f"{t['id']}: {QUIET}" for t in scenario["travelers"] if QUIET in t["wishes"] and not quiet]
 
 
 def explanations(plan):

@@ -16,13 +16,13 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "stage_3"))
 from activities_agent import ActivitiesAgent, free_hours  # noqa: E402
+from constants import BATCH, QUIET  # noqa: E402
 from hotels_agent import HotelsAgent  # noqa: E402
 from transport_agent import TransportAgent  # noqa: E402
 from world import World, load_scenario  # noqa: E402
 
 from run_log import Trace  # noqa: E402
 
-BATCH = 3
 SCENARIOS = os.path.join(HERE, "..", "..", "..", "instructions_and_data", "scenarios")
 
 
@@ -93,7 +93,7 @@ def search(scenario, trace, client=None):
 
     ask(TransportAgent(scenario, **options), scenario)
     transport = {combo["combo_id"]: combo for combo in answers["transport"]["valid"]}
-    wants_quiet = any("שקט" in t["wishes"] for t in scenario["travelers"])
+    wants_quiet = any(QUIET in t["wishes"] for t in scenario["travelers"])
     quiet = {hotel["id"]: hotel["quiet"] for hotel in world.hotels}
 
     def transport_rank(combo):  # most time there, then the price

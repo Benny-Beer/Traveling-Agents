@@ -12,8 +12,9 @@ import os
 
 import anthropic
 
+from constants import MAX_TURNS
+
 HERE = os.path.dirname(os.path.abspath(__file__))
-MAX_TURNS = 10  # safety net: stop if the loop runs away
 TOKENS = {}  # agent name -> [tokens in, tokens out], for the whole run
 
 try:  # optional: read ANTHROPIC_API_KEY from a .env file

@@ -15,13 +15,12 @@ No plan is possible? The same loop, for the explanations of the alternatives.
 At the end always escalate, because Noa has to choose.
 """
 from search import run_checked
+from constants import MAX_ROUNDS
 from travel_agent import TravelAgent
 from advice_agent import AdviceAgent
 from activities_agent import ActivitiesAgent
 from checker_agent import CheckerAgent
 from facts import explanations
-
-MAX_ROUNDS = 3
 
 
 def explain(main, trace):

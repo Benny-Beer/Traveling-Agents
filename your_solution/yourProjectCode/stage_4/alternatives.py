@@ -8,19 +8,17 @@ Every alternative breaks something ("relaxes"), and Noa decides what to give up.
 Plain Python, no AI here.
 """
 from search import run_checked, time_there
+from constants import MAX_FIXES, QUIET, RELAX_LABELS
 from hotels_agent import HotelsAgent, price_hotels
 from activities_agent import ActivitiesAgent
 from trip_plan import build_plan
 from checker import price_plan
 from world import World
 
-MAX_FIXES = 2  # how many times the activities agent may fix activities that cost too much
-LABELS = {"budget": "חריגה מהתקציב", "passport": "דרכון שלא בתוקף מספיק זמן", "abroad_only": 'היעד לא בחו"ל'}
-
 
 def best_pair(scenario, world, city, combos):
     """The transport and the hotel that break the fewest rules in this destination."""
-    wants_quiet = any("שקט" in t["wishes"] for t in scenario["travelers"])
+    wants_quiet = any(QUIET in t["wishes"] for t in scenario["travelers"])
     pairs = [(combo, hotel) for combo in combos if combo["destination"] == city
              for hotel in price_hotels(scenario, world, combo)]
 
@@ -56,7 +54,7 @@ def violated_constraints(scenario, world, alternatives, hotels):
     lines = []
     for plan in alternatives:
         line = (f"{world.destination_rules(plan['destination'])['name']}: "
-                f"{', '.join(LABELS[name] for name in plan['relaxes'])}")
+                f"{', '.join(RELAX_LABELS[name] for name in plan['relaxes'])}")
         limit, total = scenario["group_budget_ils"], plan["budget"]["total"]
         cheapest = hotels[plan["combo_id"]]["cost_so_far"]  # without activities
         if cheapest > limit:

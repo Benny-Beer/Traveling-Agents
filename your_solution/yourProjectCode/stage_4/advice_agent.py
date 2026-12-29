@@ -5,6 +5,7 @@ The alternatives are ready and can't change. Claude explains each one, and
 writes one question for Noa. The prompt is in Stage_3/prompts/advice.md.
 """
 from travel_agent import EXPLANATION, ExplainAgent, Facts, TEXT, World, obj
+from constants import ORGANIZER
 
 
 class AdviceAgent(ExplainAgent):
@@ -33,7 +34,7 @@ class AdviceAgent(ExplainAgent):
         return {"scenario_id": self.scenario["scenario_id"], "status": "infeasible",
                 "violated_constraints": self.found["violated_constraints"],
                 "alternatives": self.found["alternatives"],
-                "tradeoffs": [{"traveler_id": "noa", **explanation} for explanation in answer["explanations"].values()],
+                "tradeoffs": [{"traveler_id": ORGANIZER, **explanation} for explanation in answer["explanations"].values()],
                 "question_for_human": answer["question_for_human"]}
 
     def summary(self, plan):

@@ -13,14 +13,13 @@ import sys
 
 from base_agent import BaseAgent, HERE
 from budget import broken_constraints, spend
+from constants import WISH_CATEGORY
 from output_format import TEXT, TEXTS, check_options, obj, options_schema
 from trip_plan import build_plan
 
 sys.path.insert(0, os.path.join(HERE, "..", "Stage_1"))
 from checker import check_plan, price_plan  # noqa: E402  (stage 1: runs validate.py)
 from world import World, trip_dates  # noqa: E402
-
-WISH_CATEGORY = {"טבע": "nature", "חיי לילה": "nightlife"}  # wishes that an activity can meet
 
 
 def minutes(time):
