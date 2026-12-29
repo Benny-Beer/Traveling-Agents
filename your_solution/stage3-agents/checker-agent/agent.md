@@ -57,6 +57,8 @@ Report a problem only if a tool result or the plan proves it:
   or a traveler who is often alone and nobody explains why, or wording that is
   not exact, when the conclusion is still true. For example "no climbing",
   when there are 8 steps and the limit is 10
+Whether a destination is possible is already decided in its "status". A text
+that says something else is a must_fix.
 Passport dates are already calculated in passport_problems. Do not calculate them.
 A ticket's runs_on_trip_date is already calculated too.
 whole_plan_cost and whole_trip_cost include transport and hotel. To call them
@@ -68,6 +70,8 @@ Copy the quote word for word, and give the correct fact and its id.
 Write what_is_wrong and correct_fact in Hebrew.
 A wish that is not in missed_wishes is fully met. "Partly met" is then a
 mistake, not an opinion.
+Each option in options_found has its own missed_wishes. For a claim about an
+option that was not chosen, check that option, not the chosen plan.
 An opinion is not a problem, e.g. what suits someone, if no data contradicts
 it. Your own taste is not a problem. If everything is true, return no problems.
 Return only JSON.
