@@ -1,3 +1,7 @@
+
+
+https://github.com/user-attachments/assets/2bc48021-27c7-4fdf-9ba3-40f1b142373b
+
 # A team of agents that plans a group trip
 
 We built a team of five agents that plans a trip for five friends: transport, hotels, activities, a checker, and a travel agent that manages them all.
