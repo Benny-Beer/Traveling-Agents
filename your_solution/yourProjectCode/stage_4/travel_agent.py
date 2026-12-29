@@ -10,7 +10,7 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, "..", "Stage_3"))
+sys.path.insert(0, os.path.join(HERE, "..", "stage_3"))
 from base_agent import BaseAgent  # noqa: E402
 from facts import LOOK_UP_TOOL, Facts, clear_price, explanations  # noqa: E402
 from output_format import TEXT, TEXTS, obj  # noqa: E402

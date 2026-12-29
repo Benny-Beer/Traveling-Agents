@@ -14,7 +14,7 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, "..", "Stage_3"))
+sys.path.insert(0, os.path.join(HERE, "..", "stage_3"))
 from activities_agent import ActivitiesAgent, free_hours  # noqa: E402
 from hotels_agent import HotelsAgent  # noqa: E402
 from transport_agent import TransportAgent  # noqa: E402
