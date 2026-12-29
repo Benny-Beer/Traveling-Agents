@@ -28,6 +28,8 @@ Copy the quote word for word, and give the correct fact and its id.
 Write what_is_wrong and correct_fact in Hebrew.
 A wish that is not in missed_wishes is fully met. "Partly met" is then a
 mistake, not an opinion.
+Each option in options_found has its own missed_wishes. For a claim about an
+option that was not chosen, check that option, not the chosen plan.
 An opinion is not a problem, e.g. what suits someone, if no data contradicts
 it. Your own taste is not a problem. If everything is true, return no problems.
 Return only JSON.

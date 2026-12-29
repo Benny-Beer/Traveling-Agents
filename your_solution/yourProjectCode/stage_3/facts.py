@@ -117,7 +117,7 @@ class Facts:
     
     def options_in(self, city):
         """A short list of what the agents found in a destination, valid or not."""
-        fields = ["combo_id", "cost_so_far", "group_left", "personal_left", "relaxes", "reason"]
+        fields = ["combo_id", "cost_so_far", "group_left", "personal_left", "relaxes", "reason", "missed_wishes"]
         return {agent: {"cost_includes": COST_INCLUDES[agent],
                         **{kind: [clear_price(agent, {f: option[f] for f in fields if f in option})
                                for option in answer[kind] if option["combo_id"].startswith(city)]
@@ -139,6 +139,7 @@ class Facts:
         does = [{"date": day["date"], "start": item["start"], "end": item["end"], "activity_id": item["activity_id"],
                  "name": activities[item["activity_id"]]["name"],
                  "category": activities[item["activity_id"]]["category"],
+                "steps": activities[item["activity_id"]]["steps"],
                  **({"vegetarian_ok": activities[item["activity_id"]]["vegetarian_ok"]}
                     if activities[item["activity_id"]]["category"] == "food" else {}),
                  "with": [other for other in item["traveler_ids"] if other != who]}

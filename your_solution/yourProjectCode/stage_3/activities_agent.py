@@ -59,7 +59,7 @@ def who_can_join(scenario, activity):
 def list_activities(scenario, world, transport):
     """The activities in the city, and which of them fit into the free hours of each date."""
     city = transport["destination"]
-    fields = ["id", "name", "category", "price_pp", "duration_min", "quiet", "notes"]
+    fields = ["id", "name", "category", "price_pp", "duration_min", "quiet", "steps", "notes"]
     days = {}
     for date, (start, end) in free_hours(scenario, world, transport).items():
         days[date] = {}

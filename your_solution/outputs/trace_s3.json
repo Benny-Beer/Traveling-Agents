@@ -38,63 +38,14 @@
     "step": 6,
     "agent": "main",
     "action": "propose",
-    "summary": "ETH-8+H-ETH-1, 16950 ILS, 8 הסברים",
+    "summary": "ETH-8+H-ETH-1, 16950 ILS, 7 הסברים",
     "round": 1
   },
   {
     "step": 7,
     "agent": "checker",
-    "action": "veto",
-    "summary": "1 טעויות חובה: שם היעד שגוי. היעד בנתונים הוא לונדון (LON), לא לוס אנג'לס.",
+    "action": "approve",
+    "summary": "אין טעויות חובה, 0 הערות איכות",
     "round": 1
-  },
-  {
-    "step": 8,
-    "agent": "main",
-    "action": "revise",
-    "summary": "לתיקון אצל: main, הסברים: 1",
-    "round": 1
-  },
-  {
-    "step": 9,
-    "agent": "main",
-    "action": "propose",
-    "summary": "נכתבו מחדש הסברים: 1. השאר לא השתנו",
-    "round": 1
-  },
-  {
-    "step": 10,
-    "agent": "checker",
-    "action": "veto",
-    "summary": "1 טעויות חובה: הטענה שבלונדון יש רצון שהוחמץ של נועה (שקט) לא נתמכת בנתונים. לנועה אין כלל רצונות שהוחמצו (missed_wishes ריק), ונתוני לונדון לא מציינים שום רצון שהוחמץ.",
-    "round": 2
-  },
-  {
-    "step": 11,
-    "agent": "main",
-    "action": "revise",
-    "summary": "לתיקון אצל: main, הסברים: 1",
-    "round": 2
-  },
-  {
-    "step": 12,
-    "agent": "main",
-    "action": "propose",
-    "summary": "נכתבו מחדש הסברים: 1. השאר לא השתנו",
-    "round": 2
-  },
-  {
-    "step": 13,
-    "agent": "checker",
-    "action": "veto",
-    "summary": "1 טעויות חובה: הנתונים לא מראים שלנועה יש רצון שהוחמץ בלונדון. לונדון מופיעה עם אפשרויות תקפות (LON-2+H-LON-3 עם עלות כוללת 25680 ש\"ח, בתוך התקציב), וכל מידע על רצון שהוחמץ חסר עבורה. הסיבה שנכתבה אינה נתמכת.",
-    "round": 3
-  },
-  {
-    "step": 14,
-    "agent": "main",
-    "action": "escalate",
-    "summary": "לא נפתר אחרי 3 סבבים. הטיול תקין. הסברים שלא אושרו: 1. נועה מחליטה",
-    "round": 3
   }
 ]
