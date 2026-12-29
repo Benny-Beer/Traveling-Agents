@@ -12,6 +12,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "stage_3"))
 from base_agent import BaseAgent  # noqa: E402
+from constants import ORGANIZER_NAME  # noqa: E402
 from facts import LOOK_UP_TOOL, Facts, clear_price, explanations  # noqa: E402
 from output_format import TEXT, TEXTS, obj  # noqa: E402
 from trip_plan import build_plan  # noqa: E402
@@ -119,7 +120,7 @@ class TravelAgent(ExplainAgent):
             return super().tool_definitions()
         return [
             {"name": "choose_plan",
-             "description": "Choose the plan for Noa. After this, look_up shows what each traveler does in it.",
+             "description": f"Choose the plan for {ORGANIZER_NAME}. After this, look_up shows what each traveler does in it.",
              "input_schema": obj({"combo_id": {"type": "string", "enum": list(self.parts)}})},
             LOOK_UP_TOOL,
         ]

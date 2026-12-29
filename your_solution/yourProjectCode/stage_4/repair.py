@@ -15,7 +15,7 @@ No plan is possible? The same loop, for the explanations of the alternatives.
 At the end always escalate, because Noa has to choose.
 """
 from search import run_checked
-from constants import MAX_ROUNDS
+from constants import MAX_ROUNDS, ORGANIZER_HEBREW
 from travel_agent import TravelAgent
 from advice_agent import AdviceAgent
 from activities_agent import ActivitiesAgent
@@ -96,5 +96,5 @@ def check_and_repair(scenario, found, trace, **options):
             if not new_plan:
                 break
             plan = new_plan
-    trace.add("main", "escalate", f"לא נפתר אחרי {trace.round} סבבים. {ending(plan, must_fix)}. נועה מחליטה")
+    trace.add("main", "escalate", f"לא נפתר אחרי {trace.round} סבבים. {ending(plan, must_fix)}. ההחלטה אצל {ORGANIZER_HEBREW}")
     return plan, must_fix

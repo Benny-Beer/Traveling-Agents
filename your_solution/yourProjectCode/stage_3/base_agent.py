@@ -12,7 +12,7 @@ import os
 
 import anthropic
 
-from constants import MAX_TURNS
+from constants import MAX_TURNS, ORGANIZER, ORGANIZER_NAME
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOKENS = {}  # agent name -> [tokens in, tokens out], for the whole run
@@ -28,9 +28,10 @@ MODEL = os.environ.get("TRIP_MODEL", "claude-haiku-5-5")
 
 
 def load_prompt(name):
-    """The agent's instructions, from prompts/<name>.md."""
+    """The agent's instructions, from prompts/<name>.md, with the organizer's name and id filled in."""
     with open(os.path.join(HERE, "prompts", f"{name}.md"), encoding="utf-8") as f:
-        return f.read()
+        text = f.read()
+    return text.replace("{organizer}", ORGANIZER_NAME).replace("{organizer_id}", ORGANIZER)
 
 
 class BaseAgent:

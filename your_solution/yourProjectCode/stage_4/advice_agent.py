@@ -5,7 +5,7 @@ The alternatives are ready and can't change. Claude explains each one, and
 writes one question for Noa. The prompt is in Stage_3/prompts/advice.md.
 """
 from travel_agent import EXPLANATION, ExplainAgent, Facts, TEXT, World, obj
-from constants import ORGANIZER
+from constants import ORGANIZER, ORGANIZER_HEBREW
 
 
 class AdviceAgent(ExplainAgent):
@@ -38,4 +38,4 @@ class AdviceAgent(ExplainAgent):
                 "question_for_human": answer["question_for_human"]}
 
     def summary(self, plan):
-        return f"{len(plan['alternatives'])} חלופות ושאלה לנועה"
+        return f"{len(plan['alternatives'])} חלופות ושאלה ל{ORGANIZER_HEBREW}"

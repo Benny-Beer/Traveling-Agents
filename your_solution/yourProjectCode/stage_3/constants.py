@@ -4,7 +4,10 @@ constants.py  -  the values that stages 3 and 4 share, and the limits of the sea
 A value that belongs to one file only (a path, a schema, a tool) stays in that file.
 """
 # ---- the group ----
-ORGANIZER = "noa"  # the one who gets the question when no plan is possible
+# the one who reads the explanations, and decides when no plan is possible
+ORGANIZER = "noa"          # the id in the scenario
+ORGANIZER_NAME = "Noa"     # in the prompts
+ORGANIZER_HEBREW = "נועה"  # in the log
 
 # ---- wishes, as they are written in the scenarios ----
 QUIET = "שקט"  # a wish about the hotel
