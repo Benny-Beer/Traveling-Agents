@@ -16,8 +16,9 @@ them the cost of the activities.
 If you don't know why something is missing, say only that it is missing.
 Never invent a reason.
 Money left is always the number after the activities, not after the hotel.
-Say "impossible" only if the destination has no valid option. If it was
-possible, say why you preferred the other plan.
+Whether a destination is possible is written in its "status". Say "impossible"
+only if it is "no valid option". If it is "possible", say why you preferred the
+other plan. If it is "not fully checked", say that.
 If a traveler is often alone, or a restaurant repeats, say so.
 If you get fix_explanations: the checker found mistakes in these texts, see
 "problems" of each one. Write only these texts again, with look_up. Correct

@@ -85,6 +85,7 @@ class Facts:
         if name in self.scenario["destinations_allowed"]:
             rules = self.world.destination_rules(name)
             return {"rules": rules, "passport_problems": passport_problems(self.scenario, rules),
+                    "status": self.status_of(name),
                     "options_found": self.options_in(name)}
         for traveler in self.scenario["travelers"]:
             if traveler["id"] == name:
@@ -101,6 +102,19 @@ class Facts:
             raise ValueError(f"there is no '{name}'")
         return found
 
+    def status_of(self, city):
+        """Is a full plan possible in this destination? The code decides, so Claude doesn't have to guess."""
+        def found(agent, kind):
+            return [o for o in self.answers[agent][kind] if o["combo_id"].startswith(city)]
+        if found("activities", "valid"):
+            return "possible"
+        hotels = found("hotels", "valid") + found("hotels", "over_limit")
+        activities = found("activities", "valid") + found("activities", "over_limit")
+        checked = {o["transport_combo"] for o in hotels} | {o["combo_id"] for o in activities}
+        if any(o["combo_id"] not in checked for o in found("transport", "valid") + found("hotels", "valid")):
+            return "not fully checked"
+        return "no valid option"
+    
     def options_in(self, city):
         """A short list of what the agents found in a destination, valid or not."""
         fields = ["combo_id", "cost_so_far", "group_left", "personal_left", "relaxes", "reason"]

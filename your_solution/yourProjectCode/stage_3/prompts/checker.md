@@ -15,6 +15,8 @@ Report a problem only if a tool result or the plan proves it:
   or a traveler who is often alone and nobody explains why, or wording that is
   not exact, when the conclusion is still true. For example "no climbing",
   when there are 8 steps and the limit is 10
+Whether a destination is possible is already decided in its "status". A text
+that says something else is a must_fix.
 Passport dates are already calculated in passport_problems. Do not calculate them.
 A ticket's runs_on_trip_date is already calculated too.
 whole_plan_cost and whole_trip_cost include transport and hotel. To call them
