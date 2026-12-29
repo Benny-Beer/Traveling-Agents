@@ -2,7 +2,7 @@
 advice_agent.py  -  the travel agent (main) when no plan is possible.
 
 The alternatives are ready and can't change. Claude explains each one, and
-writes one question for Noa. The prompt is in Stage_3/prompts/advice.md.
+writes one question for Noa. The prompt is in stage_3/prompts/advice.md.
 """
 from travel_agent import EXPLANATION, ExplainAgent, Facts, TEXT, World, obj
 from constants import ORGANIZER, ORGANIZER_HEBREW

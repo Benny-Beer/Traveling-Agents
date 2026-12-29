@@ -7,7 +7,7 @@ If no trip can meet every rule, the team offers full alternatives and asks Noa, 
 
 ## How to run
 
-1. `pip install anthropic python-dotenv`
+1. `pip install -r your_solution/yourProjectCode/requirements.txt`
 2. Copy `.env.example` to a new file called `.env`, and put your API key in it.
 3. `cd your_solution/yourProjectCode/stage_4`
 4. `python run.py s1` (or `s2`, `s3`, `s4`)

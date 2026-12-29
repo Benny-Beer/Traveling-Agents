@@ -9,6 +9,6 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
-      - run: pip install anthropic pytest
-      - run: pytest
-        working-directory: your_solution/yourProjectCode/stage_3
+      - run: pip install -r your_solution/yourProjectCode/requirements.txt
+      - run: pytest stage_3 stage_4
+        working-directory: your_solution/yourProjectCode

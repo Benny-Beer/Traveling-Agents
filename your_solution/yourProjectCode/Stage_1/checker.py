@@ -18,7 +18,6 @@ Test it on its own:
     e.g. python checker.py example_scenario.json example_trip_plan.json
 """
 import copy
-import json
 import os
 import sys
 

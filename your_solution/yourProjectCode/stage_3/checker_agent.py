@@ -132,9 +132,9 @@ class CheckerAgent(BaseAgent):
 
     # ---- all three together ----
     def run(self, task):
-        problems = self.validator_problems()
-        if not problems:
-            problems = self.source_problems()
+        broken = self.validator_problems()
+        problems = broken or self.source_problems()
+        if self.to_read and not broken:  # no explanations? there is nothing for Claude to read
             plan = {key: value for key, value in self.plan.items() if key not in ("tradeoffs", "question_for_human")}
             found = super().run({**task, "plan": plan, "explanations": self.to_read})["problems"]
             # validate.py already said that the plan is fine, so Claude's problems are always in the text

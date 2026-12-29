@@ -65,7 +65,7 @@ def violated_constraints(scenario, world, alternatives, hotels):
     return lines
 
 
-def find_alternatives(scenario, found, trace, client=None):
+def find_alternatives(scenario, found, trace, client=None, progress=None):
     """Returns {"violated_constraints": [...], "alternatives": [full plans]}. Also adds the answers to 'found'."""
     world = World()
     options = {"world": world, "client": client, "verbose": False}
@@ -78,7 +78,7 @@ def find_alternatives(scenario, found, trace, client=None):
 
     def ask(agent, task):
         """Run an agent and replace its older answers about the same ids."""
-        answer, _ = run_checked(agent, {"scenario": scenario, **task}, trace)
+        answer, _ = run_checked(agent, {"scenario": scenario, **task}, trace, progress)
         new = [o["combo_id"] for o in answer["valid"] + answer["over_limit"]]
         for kind in ("valid", "over_limit"):
             old = [o for o in answers[agent.name][kind] if o["combo_id"] not in new]

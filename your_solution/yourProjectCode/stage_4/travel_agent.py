@@ -4,7 +4,7 @@ travel_agent.py  -  the travel agent (main): chooses a plan and explains it to N
 Claude chooses one of the valid plans and writes the explanations. The code puts
 the plan itself together, so Claude can't change a price, a time or an id.
 
-The prompt is in Stage_3/prompts/main.md, next to the others.
+The prompt is in stage_3/prompts/main.md, next to the others.
 """
 import os
 import sys

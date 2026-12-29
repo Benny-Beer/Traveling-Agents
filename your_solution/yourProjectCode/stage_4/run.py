@@ -3,11 +3,13 @@ run.py  -  run the whole team on one scenario.
 
     python run.py s3            search, choose, explain and check
     python run.py s3 --saved    skip the search, use the one saved in the last run (cheaper, for tests)
+    python run.py s3 --resume   continue a search that stopped in the middle
 """
 import json
 import os
 import sys
 
+from progress import Progress
 from run_log import Trace
 from search import SCENARIOS, search
 from alternatives import find_alternatives
@@ -35,10 +37,26 @@ def print_tokens():
     print(f"  {'total':<11}{sum(t[0] for t in TOKENS.values()):>9,} in {sum(t[1] for t in TOKENS.values()):>8,} out")
 
 
+def full_search(sid, scenario, trace, resume):
+    """The search, and the alternatives if nothing is possible. Every finished answer is saved on the way."""
+    progress = Progress(os.path.join(SAVED, f"progress_{sid}.json"), resume)
+    try:
+        found = search(scenario, trace, progress=progress)
+        if not found["plans"]:
+            found.update(find_alternatives(scenario, found, trace, progress=progress))
+    except (Exception, KeyboardInterrupt):
+        print(f"\nThe search stopped in the middle. To continue from here: python run.py {sid} --resume\n")
+        raise
+    found = {**found, "unproven": sorted(found["unproven"]), "trace": list(trace.lines)}
+    save(SAVED, f"search_{sid}.json", found)
+    progress.clear()
+    return found
+
+
 def main():
-    args = [a for a in sys.argv[1:] if a != "--saved"]
+    args = [a for a in sys.argv[1:] if a not in ("--saved", "--resume")]
     if len(args) != 1:
-        sys.exit("Usage: python run.py <s1|s2|s3|s4> [--saved]")
+        sys.exit("Usage: python run.py <s1|s2|s3|s4> [--saved | --resume]")
     sid = args[0]
     scenario = load_scenario(os.path.join(SCENARIOS, f"{sid}.json"))
     trace = Trace()
@@ -47,11 +65,7 @@ def main():
         found = load_json(os.path.join(SAVED, f"search_{sid}.json"))
         trace.lines = found["trace"]
     else:
-        found = search(scenario, trace)
-        if not found["plans"]:
-            found.update(find_alternatives(scenario, found, trace))
-        found = {**found, "unproven": sorted(found["unproven"]), "trace": list(trace.lines)}
-        save(SAVED, f"search_{sid}.json", found)
+        found = full_search(sid, scenario, trace, "--resume" in sys.argv)
     if not found["plans"] and len(found["alternatives"]) < 2:
         sys.exit("Less than 2 alternatives, an agent made a mistake twice. Run again.")
 

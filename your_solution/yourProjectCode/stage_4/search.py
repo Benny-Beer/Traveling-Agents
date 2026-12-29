@@ -9,7 +9,6 @@ search.py  -  the search loop of the travel agent (main). Plain Python, no AI he
 
 Try it:  python search.py s3
 """
-import json
 import os
 import sys
 
@@ -50,11 +49,17 @@ def next_batch(options, rank, checked):
 
 
 # ---- run one agent ----
-def run_checked(agent, task, trace):
+def run_checked(agent, task, trace, progress=None):
     """Run an agent and compare its answer with the data. If something is wrong, it gets one more try.
 
     Returns the answer, and the ids that are still wrong. Those are taken out of the answer.
+    progress: where finished answers are saved. An answer that is already there is not asked for again.
     """
+    saved = progress.take(agent.name, task) if progress else None
+    if saved:
+        trace.add(agent.name, "propose", f"מהריצה הקודמת. תקין: {ids(saved['answer']['valid'])} | "
+                                         f"חורג: {ids(saved['answer']['over_limit'])}")
+        return saved["answer"], set(saved["wrong"])
     answer = agent.run(task)
     problems = agent.check(answer)
     if problems:
@@ -67,11 +72,13 @@ def run_checked(agent, task, trace):
     trace.add(agent.name, "propose", f"תקין: {ids(answer['valid'])} | חורג: {ids(answer['over_limit'])}")
     if wrong:
         trace.add("main", "revise", f"{agent.name}: לא נבדקו כמו שצריך: {', '.join(sorted(wrong))}")
+    if progress:
+        progress.add(agent.name, task, {"answer": answer, "wrong": sorted(wrong)})
     return answer, wrong
 
 
 # ---- the loop ----
-def search(scenario, trace, client=None):
+def search(scenario, trace, client=None, progress=None):
     """Look for valid plans.
 
     Returns:
@@ -85,7 +92,7 @@ def search(scenario, trace, client=None):
     unproven, checked = set(), set()
 
     def ask(agent, task):
-        answer, wrong = run_checked(agent, task, trace)
+        answer, wrong = run_checked(agent, task, trace, progress)
         for kind in ("valid", "over_limit"):
             answers[agent.name][kind] += answer[kind]
         unproven.update(wrong)
