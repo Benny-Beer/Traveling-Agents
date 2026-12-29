@@ -15,65 +15,79 @@
   },
   {
     "step": 3,
-    "agent": "main",
-    "action": "revise",
-    "summary": "hotels: 2 טעויות מול הנתונים, למשל ETH-8+H-ETH-1: missing from the answer",
-    "round": 1
-  },
-  {
-    "step": 4,
     "agent": "hotels",
     "action": "propose",
     "summary": "תקין: ETH-2+H-ETH-1, ETH-2+H-ETH-2, LON-2+H-LON-1, LON-2+H-LON-3, ETH-8+H-ETH-1, ETH-8+H-ETH-2 | חורג: -",
     "round": 1
   },
   {
-    "step": 5,
+    "step": 4,
     "agent": "main",
     "action": "propose",
     "summary": "לסוכן הפעילויות: ETH-2+H-ETH-1, LON-2+H-LON-3, ETH-8+H-ETH-1",
     "round": 1
   },
   {
-    "step": 6,
+    "step": 5,
     "agent": "activities",
     "action": "propose",
     "summary": "תקין: ETH-2+H-ETH-1, LON-2+H-LON-3, ETH-8+H-ETH-1 | חורג: -",
     "round": 1
   },
   {
-    "step": 7,
+    "step": 6,
     "agent": "main",
     "action": "propose",
-    "summary": "ETH-2+H-ETH-1, 22600 ILS, 7 הסברים",
+    "summary": "ETH-8+H-ETH-1, 19850 ILS, 7 הסברים",
+    "round": 1
+  },
+  {
+    "step": 7,
+    "agent": "checker",
+    "action": "veto",
+    "summary": "1 טעויות חובה: הסיבה לחזרה של המסעדה לא מופיעה בנתונים. הנתונים רק מציינים שהמסעדה צמחונית ומופיעה בתוכנית.",
     "round": 1
   },
   {
     "step": 8,
-    "agent": "checker",
-    "action": "veto",
-    "summary": "2 טעויות חובה: בר אלמוג מופיע רק פעם אחת, ביום הראשון (A-ETH-07). רק מסעדת הפרדס חוזרת על עצמה בין הימים. | מספר המדרגות כן נבדק ונמצא בנתונים: למלון H-ETH-1 יש 0 מדרגות ואין מעלית צורך, ולפי הבדיקה של הפעילויות אף פעילות לא דורשת טיפוס. לכן יש אישור מספרי שהחבילה עומדת במגבלה של 10 מדרגות.",
+    "agent": "main",
+    "action": "revise",
+    "summary": "לתיקון אצל: main, הסברים: 1",
     "round": 1
   },
   {
     "step": 9,
     "agent": "main",
-    "action": "revise",
-    "summary": "לתיקון אצל: main, הסברים: 1, 4",
+    "action": "propose",
+    "summary": "נכתבו מחדש הסברים: 1. השאר לא השתנו",
     "round": 1
   },
   {
     "step": 10,
-    "agent": "main",
-    "action": "propose",
-    "summary": "נכתבו מחדש הסברים: 1, 4. השאר לא השתנו",
-    "round": 1
+    "agent": "checker",
+    "action": "veto",
+    "summary": "1 טעויות חובה: המספר 18150 אינו היתרה אחרי הפעילויות בלבד. הוא היתרה אחרי כל התוכנית, כולל תחבורה ומלון. עלות הפעילויות לבדה היא 8250 ש\"ח.",
+    "round": 2
   },
   {
     "step": 11,
+    "agent": "main",
+    "action": "revise",
+    "summary": "לתיקון אצל: main, הסברים: 1",
+    "round": 2
+  },
+  {
+    "step": 12,
+    "agent": "main",
+    "action": "propose",
+    "summary": "נכתבו מחדש הסברים: 1. השאר לא השתנו",
+    "round": 2
+  },
+  {
+    "step": 13,
     "agent": "checker",
     "action": "approve",
-    "summary": "אין טעויות חובה, 0 הערות איכות",
-    "round": 2
+    "summary": "אין טעויות חובה, 1 הערות איכות",
+    "round": 3
   }
 ]

@@ -98,6 +98,9 @@ class Facts:
                     "group_left": self.scenario["group_budget_ils"] - costs["total"]}
         found = {agent: clear_price(agent, option) for agent, answer in self.answers.items()
                  for option in answer["valid"] + answer["over_limit"] if option["combo_id"] == name}
+        for alternative in (self.plan or {}).get("alternatives", []):
+            if alternative["combo_id"] == name:
+                found["budget"] = alternative["budget"]
         if not found:
             raise ValueError(f"there is no '{name}'")
         return found

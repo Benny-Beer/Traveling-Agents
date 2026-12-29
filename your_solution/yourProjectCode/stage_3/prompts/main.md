@@ -19,6 +19,8 @@ Money left is always the number after the activities, not after the hotel.
 Whether a destination is possible is written in its "status". Say "impossible"
 only if it is "no valid option". If it is "possible", say why you preferred the
 other plan. If it is "not fully checked", say that.
+Noa doesn't know the "status". Never write this word or its value to her. Write
+only the reason, in simple Hebrew: "לונדון לא אפשרית, כי כל המלונות שם חורגים מהתקציב".
 If a traveler is often alone, or a restaurant repeats, say so.
 If you get fix_explanations: the checker found mistakes in these texts, see
 "problems" of each one. Write only these texts again, with look_up. Correct
